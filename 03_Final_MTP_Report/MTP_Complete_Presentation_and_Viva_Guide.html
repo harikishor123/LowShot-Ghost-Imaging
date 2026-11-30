@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTP Presentation &amp; Viva Guide</title>
+<meta name="description" content="Complete beginner-to-viva guide for AI-Based Low-Shot Computational Ghost Imaging for Microscopy Image Reconstruction">
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface2:#f0f0ea; --ink:#1d2129; --ink2:#4a5160; --muted:#6b7280;
+  --line:#dcdcd2; --accent:#0f6e64; --accent2:#c2410c; --warn-bg:#fff6e5; --warn-line:#e0a33a;
+  --ok-bg:#eaf6ef; --ok-line:#3f9a63; --bad-bg:#fdecec; --bad-line:#c65151; --info-bg:#eaf1fb; --info-line:#4a78c2;
+  --code-bg:#f3f3ee; --mark:#ffe58a;
+  --c-dgi:#8a8f98; --c-e1:#2f6fdf; --c-e2a:#16917f; --c-e3a:#e07a1f; --c-e4a:#7b4fd6; --c-e4b:#c8407a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --surface:#1d2026; --surface2:#252932; --ink:#e7e9ee; --ink2:#b9bfcc; --muted:#9aa1ad;
+    --line:#343944; --accent:#4cc3b3; --accent2:#f08a4b; --warn-bg:#2f2717; --warn-line:#b98a2e;
+    --ok-bg:#17291f; --ok-line:#4fae74; --bad-bg:#2e1a1a; --bad-line:#d56a6a; --info-bg:#18233a; --info-line:#6d97dc;
+    --code-bg:#22262e; --mark:#6b5a12;
+    --c-dgi:#9aa0aa; --c-e1:#5b8ff0; --c-e2a:#2fb9a4; --c-e3a:#f0943f; --c-e4a:#9b78ec; --c-e4b:#e0699b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --surface:#1d2026; --surface2:#252932; --ink:#e7e9ee; --ink2:#b9bfcc; --muted:#9aa1ad;
+  --line:#343944; --accent:#4cc3b3; --accent2:#f08a4b; --warn-bg:#2f2717; --warn-line:#b98a2e;
+  --ok-bg:#17291f; --ok-line:#4fae74; --bad-bg:#2e1a1a; --bad-line:#d56a6a; --info-bg:#18233a; --info-line:#6d97dc;
+  --code-bg:#22262e; --mark:#6b5a12;
+  --c-dgi:#9aa0aa; --c-e1:#5b8ff0; --c-e2a:#2fb9a4; --c-e3a:#f0943f; --c-e4a:#9b78ec; --c-e4b:#e0699b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 16px}
+header.top .brand{font-weight:700;white-space:nowrap;font-size:15px}
+header.top input{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);font-size:15px}
+header.top button{padding:8px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+#searchInfo{font-size:13px;color:var(--muted);white-space:nowrap}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;padding:18px 12px 40px 16px;border-right:1px solid var(--line);font-size:14px}
+nav.toc ol{padding-left:18px;margin:0}
+nav.toc li{margin:6px 0}
+nav.toc a{color:var(--ink2);text-decoration:none}
+nav.toc a:hover,nav.toc a.active{color:var(--accent);font-weight:600}
+nav.toc .sub{font-size:12.5px;padding-left:12px;margin:2px 0 8px}
+nav.toc .sub a{color:var(--muted)}
+main{padding:24px 28px 80px;min-width:0}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:25px;margin:0 0 6px;padding-top:6px}
+h3{font-size:19px;margin:22px 0 8px}
+h4{font-size:16px;margin:16px 0 6px}
+.subtitle{color:var(--ink2);margin:0 0 18px}
+section.main-sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:0 0 28px}
+.secnum{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:1px 10px;font-size:14px;font-weight:700;margin-right:8px;vertical-align:middle}
+:root[data-theme="dark"] .secnum{color:#0d1a18}
+details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--surface)}
+details>summary{cursor:pointer;padding:11px 14px;font-weight:650;list-style:none;display:flex;gap:8px;align-items:baseline}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--accent);transition:transform .15s;display:inline-block}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.body{padding:2px 18px 14px}
+details details{background:var(--surface2)}
+.callout{border-left:4px solid var(--info-line);background:var(--info-bg);padding:10px 14px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.callout.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.callout.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.callout b.t{display:block;margin-bottom:2px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:middle;border:1px solid}
+.tag.done{color:var(--ok-line);border-color:var(--ok-line)}
+.tag.theory{color:var(--info-line);border-color:var(--info-line)}
+.tag.future{color:var(--warn-line);border-color:var(--warn-line)}
+.tag.unver{color:var(--bad-line);border-color:var(--bad-line)}
+.tag.illus{color:var(--accent2);border-color:var(--accent2)}
+.formula{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:19px;overflow-x:auto;text-align:center;white-space:nowrap}
+.formula .lbl{display:block;font-family:inherit;font-size:12px;color:var(--muted);text-align:left;font-family:-apple-system,Segoe UI,sans-serif}
+.symbols{font-size:14.5px}
+.symbols td:first-child{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:650}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.best td{font-weight:700}
+.hi{background:var(--ok-bg)}
+.lo{background:var(--bad-bg)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.45;position:relative}
+.copywrap{position:relative}
+.copybtn{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:6px;cursor:pointer;z-index:2}
+figure{margin:14px 0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:4px;background:#fff}
+figure.small img{max-width:420px;width:100%}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+.say{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px;background:var(--surface)}
+.say::before{content:"🎤 Say: ";font-weight:700;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{text-align:center;font-size:13px;color:var(--ink2)}
+.tile img{width:100%;image-rendering:pixelated;border-radius:4px;border:1px solid var(--line);background:#fff}
+.errgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.errgrid .tile img{image-rendering:pixelated}
+.pipeline{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0}
+.pipeline .step{flex:1 1 120px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.pipeline .step b{display:block;color:var(--accent);font-size:13px}
+.pipeline .arr{align-self:center;color:var(--accent2);font-weight:700}
+.chart{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--ink);font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+svg .muted{fill:var(--muted)}
+.diagram{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0;overflow-x:auto}
+.diagram svg{display:block;min-width:640px;width:100%;height:auto}
+.box{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
+.box2{fill:var(--surface);stroke:var(--accent2);stroke-width:1.5}
+.box3{fill:var(--surface);stroke:var(--c-e4a);stroke-width:1.5}
+.boxg{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.ln{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.lns{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+.qa summary{font-weight:600}
+.qa .short{font-weight:600;color:var(--accent)}
+.qtopic{margin-top:18px}
+.slide{border:1px solid var(--line);border-radius:10px;padding:0;margin:12px 0}
+.slide .script{background:var(--code-bg);border-radius:8px;padding:10px 12px;white-space:pre-wrap;font-size:15px}
+mark.hit{background:var(--mark);color:inherit;border-radius:2px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi div{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;color:var(--accent)}
+.kpi span{font-size:13px;color:var(--ink2)}
+.hidden-by-search{display:none!important}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  header.top{flex-wrap:wrap}
+  header.top input{flex:1 1 100%;order:-1}
+  header.top button{flex:1 1 auto}
+  .formula{font-size:16px}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+  nav.toc .sub{display:none}
+  main{padding:16px 16px 60px}
+  section.main-sec{padding:16px 14px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .grid4,.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .errgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  header.top .brand{display:none}
+  #searchInfo{display:none}
+  h1{font-size:24px}
+}
+@media print{
+  :root:root:root{--bg:#ffffff;--surface:#ffffff;--surface2:#f4f4ef;--ink:#111;--ink2:#333;--muted:#555;--line:#cfcfc4;--accent:#0f6e64;--accent2:#c2410c;--warn-bg:#fff6e5;--warn-line:#e0a33a;--ok-bg:#eaf6ef;--ok-line:#3f9a63;--bad-bg:#fdecec;--bad-line:#c65151;--info-bg:#eaf1fb;--info-line:#4a78c2;--code-bg:#f3f3ee;--mark:#ffe58a;--c-dgi:#8a8f98;--c-e1:#2f6fdf;--c-e2a:#16917f;--c-e3a:#e07a1f;--c-e4a:#7b4fd6;--c-e4b:#c8407a}
+  pre{white-space:pre-wrap;word-break:break-word}
+  .formula{white-space:normal}
+}
+@media print{
+  header.top,nav.toc,.copybtn,.noprint{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  section.main-sec{border:0;padding:0;margin:0 0 10px;break-before:page}
+  section.main-sec:first-of-type{break-before:auto}
+  details{border:1px solid #ccc;break-inside:auto}
+  details>summary::before{content:""}
+  figure,.diagram,.chart,table,.formula{break-inside:avoid}
+  .diagram svg{min-width:0}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">MTP Guide · Low-Shot Ghost Imaging</span>
+  <input id="search" type="search" placeholder="Search the whole guide (e.g. DGI, skip connection, PSNR, seed)…" aria-label="Search">
+  <span id="searchInfo"></span>
+  <button id="expandAll" class="noprint" title="Open every subsection">Expand all</button>
+  <button id="themeBtn" class="noprint" title="Toggle light/dark">◐</button>
+  <button onclick="window.print()" class="noprint" title="Print or save as PDF">Print</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Project Overview</a><div class="sub"><a href="#s1-elevator">Elevator pitches</a> · <a href="#s1-pipeline">Pipeline</a> · <a href="#s1-achieved">What we achieved</a></div></li>
+    <li><a href="#s2">Ghost Imaging Fundamentals</a><div class="sub"><a href="#s2-setup">Optical setup</a> · <a href="#s2-math">GI &amp; DGI maths</a> · <a href="#s2-example">Worked example</a></div></li>
+    <li><a href="#s3">Dataset &amp; Measurement Pipeline</a><div class="sub"><a href="#s3-data">Dataset</a> · <a href="#s3-patterns">Patterns &amp; seeds</a> · <a href="#s3-pool">Training pool</a></div></li>
+    <li><a href="#s4">Baseline Reconstruction (E1 U-Net)</a><div class="sub"><a href="#s4-arch">Architecture</a> · <a href="#s4-train">Training</a> · <a href="#s4-results">Stage-1 results</a></div></li>
+    <li><a href="#s5">Advanced Experiments (E2–E4)</a><div class="sub"><a href="#s5-e2">E2 losses</a> · <a href="#s5-e3">E3 diffusion</a> · <a href="#s5-e4">E4 transformer</a> · <a href="#s5-lessons">Lessons</a></div></li>
+    <li><a href="#s6">Results &amp; Comparison</a><div class="sub"><a href="#s6-metrics">Metrics</a> · <a href="#s6-tables">Tables</a> · <a href="#s6-stats">Statistics</a> · <a href="#s6-gallery">Gallery</a></div></li>
+    <li><a href="#s7">Code &amp; Project Execution</a><div class="sub"><a href="#s7-tree">Repository</a> · <a href="#s7-commands">Commands</a> · <a href="#s7-loop">Training loop</a></div></li>
+    <li><a href="#s8">Conclusion, Limitations &amp; Viva</a><div class="sub"><a href="#s8-limits">Limitations</a> · <a href="#s8-script">Presentation script</a> · <a href="#s8-viva">Viva bank</a> · <a href="#s8-rev">Revision sheet</a></div></li>
+  </ol>
+  <p style="font-size:12px;color:var(--muted);margin-top:16px">Legend:<br>
+  <span class="tag done">DONE</span> implemented &amp; run<br>
+  <span class="tag theory">THEORY</span> background concept<br>
+  <span class="tag illus">ILLUSTRATIVE</span> made for this guide<br>
+  <span class="tag future">PROPOSED</span> future work<br>
+  <span class="tag unver">NOT VERIFIED</span> no evidence in repo</p>
+</nav>
+<main id="content">
+
+<h1>AI-Based Low-Shot Computational Ghost Imaging for Microscopy Image Reconstruction</h1>
+<p class="subtitle">Complete project, presentation and viva guide. Team B23147 / B23139 / B23235 · Guide: Amit Dattatraya Lad, CQST, IIT Mandi. Every number here was checked against the result files in the repository. See <code>PROJECT_FACT_CHECK.md</code> for the evidence trail.</p>
+
+<div class="callout bad"><b class="t">Read this first: one correction to the brief</b>
+The table in the original request listed <b>E1 = 21.35 / 22.85 / 24.60 / 26.78 dB</b> and <b>E4a = 21.21 / 22.80 / 24.45 / 26.65 dB</b>. In the actual result file (<code>02_DiffTransFuse/reports/final_test_evaluation/test_summary.csv</code>) the two columns are the <b>other way round</b>: <b>E4a</b> has 21.35 / 22.85 / 24.60 / 26.78 and <b>E1</b> has 21.21 / 22.80 / 24.45 / 26.65. The evaluation script labels each model's predictions correctly (<code>evaluate_final_test.py</code>), so the CSV is trustworthy. This guide uses the real numbers: <b>E4a is slightly higher than E1 in PSNR at every shot count</b>, by 0.05–0.15 dB. That is statistically significant but very small in practice. <a href="#s6-e1e4">Details in Section 6.</a></div>
+
+<!-- ================= SECTION 1 ================= -->
+<section class="main-sec" id="s1">
+<h2><span class="secnum">1</span>Project Overview</h2>
+<p>We simulate a single-pixel camera ("ghost imaging") that photographs microscopy images using very few measurements. Then we train neural networks to clean up the noisy picture those few measurements produce.</p>
+
+<details open><summary>1.1 A simple real-world analogy</summary><div class="body">
+<p>Imagine a dark room with a painting on the wall. You cannot see it. All you have is a <b>light meter</b> that tells you one number: how much light in total comes back from the whole wall.</p>
+<p>Now you shine a torch through a stencil full of random holes onto the painting and read the meter. Then you change the stencil and read it again, over and over. Each reading is just <i>one number</i>. But because you know exactly which holes were open each time, you can work out which spots on the wall must be bright: <i>"whenever this hole was open, the meter tended to read high"</i>. With enough stencils, a picture of the painting appears.</p>
+<p>That is ghost imaging. The catch is that you need <b>thousands</b> of stencils for a clear picture. Our project asks: <i>can an AI produce a clear picture from only a few hundred or thousand stencils?</i></p>
+</div></details>
+
+<details open id="s1-elevator"><summary>1.2 The project in one sentence, 30 seconds, 1 minute, 3 minutes</summary><div class="body">
+<p><b>One sentence.</b> We simulate computational ghost imaging of blood and tissue microscopy images with only 500–5,000 random-pattern measurements, and train deep networks to turn the noisy DGI reconstruction into a clean image, much better than DGI alone, even DGI with 10,000 measurements.</p>
+<p><b>30 seconds.</b> Ghost imaging builds an image from a single-pixel detector and many random light patterns. It usually needs thousands of measurements, which is slow and exposes samples to more light. We simulated this process on 10,000 MedMNIST blood and tissue images. We computed the standard Differential Ghost Imaging (DGI) reconstruction at 500 to 5,000 shots, then trained neural networks to map that noisy DGI to the true image. A U-Net trained on 1,000 shots already beats conventional DGI at 10,000 shots on our pre-defined criterion. That is about a 10× reduction in measurements.</p>
+<p><b>One minute.</b> Add to the above: we then tried to improve the U-Net in three ways. Adding SSIM and edge terms to the loss (E2) raised SSIM a little but lowered PSNR a little. A residual diffusion model (E3) was 2–3 dB <i>worse</i> and about 260× slower than the U-Net. A transformer-based decoder on top of the frozen diffusion encoder (E4, "TransFusionNet") was the best on the held-out test set. E4a had the highest PSNR (+0.05 to +0.15 dB over the U-Net) and E4b the highest SSIM (+0.010 to +0.033). E4 is about 62× faster than diffusion but about 4× slower than the U-Net. The gains are statistically significant but small, and everything is simulation.</p>
+<p><b>Three minutes.</b> Use the slide-by-slide script in <a href="#s8-script">Section 8D</a>. Its first five slides are a three-minute version.</p>
+</div></details>
+
+<details><summary>1.3 What problem are we solving?</summary><div class="body">
+<ul>
+<li><b>What ghost imaging does:</b> it forms an image without a camera sensor array. A single "bucket" detector measures total light while known random patterns illuminate the object. The image is then computed from how the bucket values correlate with the patterns.</li>
+<li><b>Why it is interesting</b> <span class="tag theory">THEORY</span>: single-pixel detectors exist for wavelengths where cameras are expensive or unavailable (infrared, terahertz, X-ray). They can be very sensitive, and the method works in low light or through scattering. These are general motivations from the literature. Our project does not test any of them experimentally.</li>
+<li><b>Why many measurements are needed:</b> each measurement is one number about 4,096 pixels (64×64). The correlation estimate is noisy, and its noise shrinks only like 1/N. In our data, DGI with 500 shots has a mean PSNR of only ~10 dB and still only ~19.7 dB at 10,000 shots.</li>
+<li><b>Why many measurements are a problem:</b> acquisition time grows with N, and for biological samples more illumination means more light dose (photobleaching or damage) <span class="tag theory">THEORY</span>.</li>
+<li><b>Low-shot ghost imaging</b> means using far fewer measurements (here N = 500, 1,000, 2,000, 5,000) and accepting a noisier raw reconstruction.</li>
+<li><b>Why AI helps:</b> microscopy images are not random noise. Cells have smooth regions, round shapes and edges. A neural network trained on many examples learns these regularities and can "fill in" what the few measurements leave uncertain.</li>
+</ul>
+<div class="callout"><b class="t">Our main objective</b>Reconstruct 64×64 grayscale microscopy images from low-shot simulated ghost-imaging measurements. The result should be measurably better than conventional DGI at the same N and comparable to or better than DGI at 10,000 shots. Then test whether more advanced architectures (diffusion, transformers) improve on a U-Net baseline.</div>
+</div></details>
+
+<details open id="s1-pipeline"><summary>1.4 Complete project workflow (pipeline diagram)</summary><div class="body">
+<div class="pipeline">
+  <div class="step"><b>1 · Images</b>MedMNIST+ blood &amp; tissue, 64×64 RGB</div><div class="arr">→</div>
+  <div class="step"><b>2 · Preprocess</b>sRGB→linear→luminance, [0,1], de-duplicate</div><div class="arr">→</div>
+  <div class="step"><b>3 · Patterns</b>Bernoulli(0.5) binary 64×64, seeded</div><div class="arr">→</div>
+  <div class="step"><b>4 · Buckets</b>Bᵢ = Σ Pᵢ·O (one number per pattern)</div><div class="arr">→</div>
+  <div class="step"><b>5 · DGI</b>calibrated DGI from first N shots, clipped [0,1]</div><div class="arr">→</div>
+  <div class="step"><b>6 · Network</b>E1 U-Net / E2 / E3 / E4 maps DGI → image</div><div class="arr">→</div>
+  <div class="step"><b>7 · Evaluate</b>PSNR, SSIM, MSE, r, edge-r vs ground truth</div>
+</div>
+<figure><img src="guide_assets/pipeline_overview.png" alt="Pipeline overview figure from the repository">
+<figcaption><b>Figure 1.1 · Simulation pipeline (repository figure, <code>docs/images/pipeline_overview.png</code>).</b> A clean 64×64 object is illuminated by seeded Bernoulli(0.5) patterns. Each pattern gives one bucket value. Calibrated DGI from the first N shots feeds the network, and the output is compared with the original. "(+ Poisson noise)" applies only to the Stage-1 noise experiments, not to E2–E4.</figcaption>
+<div class="say">"Our whole project is simulation: we take a real microscopy image, pretend to measure it with a single-pixel detector using random patterns, rebuild a noisy image with DGI, and train a network to clean it."</div></figure>
+<p>The project has <b>two stages</b>:</p>
+<ul>
+<li><b>Stage 1 (<code>01_UNet_Baseline/</code>)</b> <span class="tag done">DONE</span>: the simulator, DGI, and the U-Net baseline (E1). It was tested on an onion-cell study, the MedMNIST+ microscopy extension and Poisson bucket-noise experiments. Results are frozen with MD5 manifests.</li>
+<li><b>Stage 2 (<code>02_DiffTransFuse/</code>)</b> <span class="tag done">DONE</span>: advanced models, namely E2 loss ablation, E3 residual diffusion and E4 TransFusionNet. All were trained on the same frozen data pool and compared on a fresh held-out test evaluation.</li>
+</ul>
+</div></details>
+
+<details open id="s1-achieved"><summary>1.5 What we achieved (verified headline numbers)</summary><div class="body">
+<div class="kpi">
+<div><b>~10×</b><span>fewer shots: U-Net at N=1,000 passes the pre-registered criterion vs DGI-10,000 (all test images)</span></div>
+<div><b>11.1 dB</b><span>PSNR gain of E1 over DGI at N=1,000 (22.80 vs 11.66 dB, final test)</span></div>
+<div><b>+0.05–0.15 dB</b><span>E4a PSNR over E1; significant but small</span></div>
+<div><b>61.7×</b><span>E4 faster than E3a diffusion (4.46 vs 275.26 ms/image)</span></div>
+</div>
+<p><b>What is new or useful in our approach:</b></p>
+<ul>
+<li>A carefully controlled simulation protocol: nested shot counts, seed rules that separate train, validation and test patterns, duplicate screening, pass rules fixed <i>before</i> training, frozen checkpoints and MD5 manifests.</li>
+<li>An honest model comparison on a held-out test set with <b>paired</b> bootstrap confidence intervals. It covers the cases where a fancier model did <i>not</i> help (E2 PSNR, E3).</li>
+<li>A practical finding: for 64×64 low-shot GI, a simple U-Net is already very strong. Diffusion sampling is not worth its cost here, and a transformer bottleneck gives only a small extra gain.</li>
+</ul>
+</div></details>
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section class="main-sec" id="s2">
+<h2><span class="secnum">2</span>Ghost Imaging Fundamentals</h2>
+<p>This section teaches ghost imaging from zero. Parts tagged <span class="tag theory">THEORY</span> describe real optics; parts tagged <span class="tag done">DONE</span> are what our code actually simulates.</p>
+
+<details open><summary>2.1 Images, light patterns and random patterns</summary><div class="body">
+<ul>
+<li><b>An image</b> is a grid of numbers. Our objects are 64×64 = 4,096 pixels, each a brightness (transmission) value between 0 (black) and 1 (white). We write the object as <i>O(x)</i>, where <i>x</i> is a pixel position.</li>
+<li><b>A light pattern</b> is also a 64×64 grid. It says how much light falls on each pixel. In our simulation each pixel is either lit (1) or dark (0).</li>
+<li><b>A random illumination pattern</b> picks each pixel's value at random. We use a <b>Bernoulli(0.5)</b> rule: every pixel is independently switched on with probability 0.5, like flipping a fair coin for each pixel.</li>
+</ul>
+<div class="grid4">
+<div class="tile"><img src="guide_assets/toy_pattern_1.png" alt="random pattern 1">Pattern 1</div>
+<div class="tile"><img src="guide_assets/toy_pattern_2.png" alt="random pattern 2">Pattern 2</div>
+<div class="tile"><img src="guide_assets/toy_pattern_3.png" alt="random pattern 3">Pattern 3</div>
+<div class="tile"><img src="guide_assets/toy_pattern_4.png" alt="random pattern 4">Pattern 4</div>
+</div>
+<p style="font-size:13.5px;color:var(--ink2)"><span class="tag illus">ILLUSTRATIVE</span> Four 32×32 Bernoulli(0.5) patterns generated for this guide (white = light on). The project uses 64×64 patterns from <code>numpy.random.default_rng(seed)</code>. These four come from Python's <code>random</code> module, so they are examples of the same <i>kind</i> of pattern, not the project's exact patterns.</p>
+<figure class="small"><img src="guide_assets/random_binary_pattern.png" alt="Random binary pattern from the project">
+<figcaption><b>Figure 2.1 · A 64×64 Bernoulli(0.5) pattern from the project</b> (previously copied to <code>03_Final_MTP_Report/assets/</code>; the earlier validation note gives its source as <code>presentation/assets/pattern_seed2026_1.png</code>, which is no longer in the repository).</figcaption>
+<div class="say">"Each pattern is like a random stencil: every pixel is on or off with probability one half."</div></figure>
+</div></details>
+
+<details open><summary>2.2 Bucket detector and bucket measurement</summary><div class="body">
+<p>A <b>bucket detector</b> is a single-pixel light detector (for example a photodiode) with no spatial resolution. It just collects <i>all</i> the light coming through or from the object, like pouring all the light into one bucket and weighing it.</p>
+<p>A <b>bucket measurement</b> <i>Bᵢ</i> is the single number it records for pattern <i>i</i>. In our simulation (<code>src/ghost_imaging.py: bucket_measurements</code>):</p>
+<div class="formula"><span class="lbl">Bucket value (noise-free)</span>B<sub>i</sub> = Σ<sub>x</sub> P<sub>i</sub>(x) · O(x)</div>
+<p>In plain words: multiply the pattern by the object pixel by pixel and add everything up. Where the pattern is 0 the object contributes nothing; where it is 1 the object's brightness is added.</p>
+<p><b>Step by step, for one image:</b> (1) draw pattern P₁; (2) compute B₁ = sum of object pixels where P₁ = 1; (3) also record R₁ = ΣP₁(x), the total light in the pattern (the "reference"); (4) repeat for P₂, P₃, … up to 10,000 patterns. For a 64×64 object the bucket value is a sum over about 2,048 lit pixels. In our toy example (32×32 object, sum of all pixels 695.5), the first four buckets were 352.30, 361.90, 377.55 and 365.80, with R = 508, 536, 547, 527.</p>
+<div class="callout"><b class="t">Key idea: how can one number contain spatial information?</b>One bucket value tells you almost nothing. But across thousands of patterns, a pixel that is bright makes the bucket value <i>higher whenever that pixel is lit</i>. So the correlation between "pixel x was lit" and "bucket was high" reveals O(x). We never record an image with a camera; we compute it from (pattern, bucket) pairs.</div>
+</div></details>
+
+<details id="s2-setup" open><summary>2.3 Optical ghost imaging vs computational ghost imaging (diagrams)</summary><div class="body">
+<p><span class="tag theory">THEORY</span> <b>Classical (two-arm) ghost imaging:</b> a light source produces random speckle. A beam splitter sends one copy through the object to a bucket detector, and the other copy to a camera that records the pattern. Neither arm alone shows the object; the image appears only in their correlation, hence "ghost".</p>
+<p><span class="tag theory">THEORY</span> <b>Computational ghost imaging (CGI):</b> instead of measuring the pattern with a camera, a programmable device (for example a DMD or SLM) projects patterns that are <i>computed in advance</i>. Because we already know every pattern, the reference camera is unnecessary.</p>
+<div class="diagram"><svg viewBox="0 0 900 250" role="img" aria-label="Optical computational ghost imaging setup">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker></defs>
+<text x="450" y="22" text-anchor="middle" font-weight="700" font-size="15">Optical computational ghost imaging (theory — no hardware used in this project)</text>
+<rect class="box" x="20" y="90" width="110" height="60" rx="8"/><text x="75" y="117" text-anchor="middle" font-size="13">Light source</text><text x="75" y="134" text-anchor="middle" font-size="11" class="muted">(LED / laser)</text>
+<rect class="box2" x="180" y="80" width="130" height="80" rx="8"/><text x="245" y="110" text-anchor="middle" font-size="13">Pattern device</text><text x="245" y="127" text-anchor="middle" font-size="11" class="muted">DMD / SLM shows</text><text x="245" y="141" text-anchor="middle" font-size="11" class="muted">known pattern Pᵢ</text>
+<rect class="box" x="360" y="80" width="120" height="80" rx="8"/><text x="420" y="115" text-anchor="middle" font-size="13">Object O</text><text x="420" y="132" text-anchor="middle" font-size="11" class="muted">(microscopy slide)</text>
+<rect class="box" x="530" y="85" width="110" height="70" rx="8"/><text x="585" y="112" text-anchor="middle" font-size="13">Collecting lens</text><text x="585" y="129" text-anchor="middle" font-size="11" class="muted">gathers all light</text>
+<rect class="box2" x="690" y="85" width="120" height="70" rx="8"/><text x="750" y="112" text-anchor="middle" font-size="13">Bucket detector</text><text x="750" y="129" text-anchor="middle" font-size="11" class="muted">1 pixel → Bᵢ</text>
+<line class="ln" x1="130" y1="120" x2="178" y2="120" marker-end="url(#ah)"/><line class="ln" x1="310" y1="120" x2="358" y2="120" marker-end="url(#ah)"/><line class="ln" x1="480" y1="120" x2="528" y2="120" marker-end="url(#ah)"/><line class="ln" x1="640" y1="120" x2="688" y2="120" marker-end="url(#ah)"/>
+<rect class="box3" x="360" y="190" width="300" height="46" rx="8"/><text x="510" y="210" text-anchor="middle" font-size="13">Computer: correlate {Bᵢ} with known {Pᵢ}</text><text x="510" y="227" text-anchor="middle" font-size="11" class="muted">→ GI / DGI image</text>
+<path class="lns" d="M245 160 V213 H358"/><path class="lns" d="M750 155 V213 H662"/>
+<text x="245" y="60" text-anchor="middle" font-size="11" class="muted">patterns known in advance</text>
+</svg></div>
+<p><span class="tag done">DONE</span> <b>Our computational simulation</b> replaces all optics with arithmetic:</p>
+<div class="diagram"><svg viewBox="0 0 900 200" role="img" aria-label="Our simulation pipeline">
+<text x="450" y="22" text-anchor="middle" font-weight="700" font-size="15">What our code actually does (simulation)</text>
+<rect class="box" x="10" y="60" width="130" height="70" rx="8"/><text x="75" y="88" text-anchor="middle" font-size="13">Object O</text><text x="75" y="105" text-anchor="middle" font-size="11" class="muted">64×64 luminance</text><text x="75" y="119" text-anchor="middle" font-size="11" class="muted">in [0,1]</text>
+<rect class="box2" x="165" y="60" width="140" height="70" rx="8"/><text x="235" y="88" text-anchor="middle" font-size="13">Patterns Pᵢ</text><text x="235" y="105" text-anchor="middle" font-size="11" class="muted">rng(seed) &lt; 0.5</text><text x="235" y="119" text-anchor="middle" font-size="11" class="muted">i = 1…10,000</text>
+<rect class="box" x="330" y="60" width="150" height="70" rx="8"/><text x="405" y="88" text-anchor="middle" font-size="13">Bᵢ = P·O,  Rᵢ = ΣPᵢ</text><text x="405" y="105" text-anchor="middle" font-size="11" class="muted">matrix product, float64</text><text x="405" y="119" text-anchor="middle" font-size="11" class="muted">no noise (E1–E4)</text>
+<rect class="box" x="505" y="60" width="150" height="70" rx="8"/><text x="580" y="88" text-anchor="middle" font-size="13">StreamingDGI</text><text x="580" y="105" text-anchor="middle" font-size="11" class="muted">read out at N = 500,</text><text x="580" y="119" text-anchor="middle" font-size="11" class="muted">1k, 2k, 5k, 10k</text>
+<rect class="box3" x="680" y="60" width="100" height="70" rx="8"/><text x="730" y="93" text-anchor="middle" font-size="13">Network</text><text x="730" y="110" text-anchor="middle" font-size="11" class="muted">E1…E4</text>
+<rect class="box" x="800" y="60" width="90" height="70" rx="8"/><text x="845" y="93" text-anchor="middle" font-size="13">Ô</text><text x="845" y="110" text-anchor="middle" font-size="11" class="muted">vs O</text>
+<line class="ln" x1="140" y1="95" x2="163" y2="95" marker-end="url(#ah)"/><line class="ln" x1="305" y1="95" x2="328" y2="95" marker-end="url(#ah)"/><line class="ln" x1="480" y1="95" x2="503" y2="95" marker-end="url(#ah)"/><line class="ln" x1="655" y1="95" x2="678" y2="95" marker-end="url(#ah)"/><line class="ln" x1="780" y1="95" x2="798" y2="95" marker-end="url(#ah)"/>
+<text x="450" y="170" text-anchor="middle" font-size="12" class="muted">No light source, DMD, lens or detector hardware exists in this project. "Optics" = one matrix multiplication per pattern.</text>
+</svg></div>
+</div></details>
+
+<details><summary>2.4 Speckle patterns vs our binary random patterns</summary><div class="body">
+<p><span class="tag theory">THEORY</span> A <b>speckle pattern</b> is the grainy light pattern you get when coherent light (for example a laser) passes through a rough diffuser. The intensity follows a continuous random distribution (exponential for fully developed speckle). Grain size is set by the optics, neighbouring pixels are correlated, and the pattern is <i>measured</i>, not chosen.</p>
+<table><tr><th>Property</th><th>Physical speckle</th><th>Our simulated patterns</th></tr>
+<tr><td>Values</td><td>continuous intensity ≥ 0</td><td>binary {0, 1}</td></tr>
+<tr><td>Pixel independence</td><td>correlated over a speckle grain</td><td>independent Bernoulli(0.5) per pixel</td></tr>
+<tr><td>Known exactly?</td><td>only if measured by a reference camera</td><td>yes, regenerated from the seed</td></tr>
+<tr><td>Imperfections</td><td>device noise, drift, stray light</td><td>none (ideal)</td></tr></table>
+<p>Our binary patterns match what a DMD would ideally display in computational GI. They are <b>not</b> realistic optical speckle. This is a stated limitation (Section 8).</p>
+</div></details>
+
+<details open id="s2-math"><summary>2.5 Correlation reconstruction (GI) and Differential GI (DGI): the maths</summary><div class="body">
+<p><b>Shots / measurements:</b> one "shot" = one pattern + its bucket value. N shots = the first N pairs. ⟨·⟩ means "average over the N shots".</p>
+<div class="formula"><span class="lbl">Conventional (correlation) ghost imaging: <code>cgi_reconstruct</code></span>G<sub>N</sub>(x) = ⟨ (B<sub>i</sub> − ⟨B⟩) · (P<sub>i</sub>(x) − ⟨P(x)⟩) ⟩</div>
+<p>In words: for each pixel, measure how much "this pixel was lit" goes together with "the bucket was above average". That is the <b>covariance</b> between the bucket signal and the pixel's illumination. For independent patterns, its expected value is σ²·O(x), where σ² = p(1−p) = 0.25 is the per-pixel pattern variance. So dividing by σ² gives an estimate of O(x).</p>
+<div class="formula"><span class="lbl">Differential ghost imaging (Ferri et al., PRL 104, 253603, 2010): <code>dgi_reconstruct</code></span>S<sub>i</sub> = B<sub>i</sub> − (⟨B⟩/⟨R⟩) · R<sub>i</sub>  &nbsp;&nbsp;⇒&nbsp;&nbsp; DGI<sub>N</sub>(x) = ⟨ S<sub>i</sub> · (P<sub>i</sub>(x) − ⟨P(x)⟩) ⟩</div>
+<div class="formula"><span class="lbl">Calibration used in the project: <code>normalize_dgi_calibrated</code> / <code>StreamingDGI.estimate</code></span>Ô<sub>DGI</sub>(x) = clip<sub>[0,1]</sub> ( DGI<sub>N</sub>(x) / σ² + k ),  &nbsp; k = ⟨B⟩/⟨R⟩,  σ² = 0.25</div>
+<table class="symbols"><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>O(x)</td><td>true object brightness at pixel x (what we want)</td></tr>
+<tr><td>P<sub>i</sub>(x)</td><td>pattern i at pixel x (0 or 1)</td></tr>
+<tr><td>B<sub>i</sub></td><td>bucket value for pattern i: Σ<sub>x</sub> P<sub>i</sub>(x) O(x)</td></tr>
+<tr><td>R<sub>i</sub></td><td>reference: total light in pattern i, Σ<sub>x</sub> P<sub>i</sub>(x)</td></tr>
+<tr><td>⟨·⟩</td><td>average over the first N shots</td></tr>
+<tr><td>k = ⟨B⟩/⟨R⟩</td><td>average transmission per lit pixel ≈ mean brightness of the object</td></tr>
+<tr><td>S<sub>i</sub></td><td>"differential" bucket: bucket minus what you would expect from the pattern's total light alone</td></tr>
+<tr><td>σ² = p(1−p)</td><td>variance of one pattern pixel; 0.25 for p = 0.5</td></tr>
+<tr><td>N</td><td>number of shots used</td></tr></table>
+<h4>Why DGI is better than plain GI</h4>
+<p>Random patterns do not all have the same total brightness: one may light 2,010 pixels, another 2,090. With plain GI, a pattern with more lit pixels gives a bigger bucket value <i>just because more light went in</i>. This creates a large shared fluctuation that hides the useful signal. DGI subtracts k·Rᵢ, the part of the bucket explained by the pattern's total light, so only the part that depends on <i>which</i> pixels were lit remains.</p>
+<p>The project's own theory overlay (figure below) uses predicted MSE ≈ ΣO²/N for GI and ≈ Σ(O − mean O)²/N for DGI. DGI's noise depends only on the object's <i>contrast</i>, not its total brightness. For bright objects with modest contrast, as in microscopy transmission images, this is a big gain.</p>
+<figure><img src="guide_assets/cgi_vs_dgi_curves.png" alt="CGI vs DGI metric curves">
+<figcaption><b>Figure 2.2 · CGI vs DGI on one onion image</b> (<code>01_UNet_Baseline/outputs/phase1b_dgi/C_16_64px/metric_curves_cgi_vs_dgi.png</code>), the same 10,000 patterns (seed 2026). DGI is better on every metric at every N: at 10,000 shots, PSNR is about 28 dB for DGI vs about 16 dB for CGI. The dashed lines (predicted MSE) agree with the measurements. This is why every later experiment uses DGI as the input.</figcaption>
+<div class="say">"We compared plain correlation GI with differential GI on the same patterns. DGI is far better, as theory predicts, so DGI is our classical baseline and our network input."</div></figure>
+<h4>Why fewer shots make reconstruction hard</h4>
+<p>The averages ⟨·⟩ are estimates from N samples, so their random error shrinks like 1/√N (MSE like 1/N). Halving N doubles the MSE. At N = 500 we estimate 4,096 unknown pixels from 500 numbers, which is badly under-determined. No linear correlation method can resolve that alone; it needs prior knowledge of what images look like. That is exactly what the neural network supplies.</p>
+</div></details>
+
+<details open id="s2-example"><summary>2.6 Worked example you can do by hand (2×2 object, 6 patterns)</summary><div class="body">
+<p><span class="tag illus">ILLUSTRATIVE</span> Object (pixels a, b, c, d): <b>O = [a=1.0, b=0.2, c=0.6, d=0.0]</b>. For hand calculation we use the six patterns that light exactly two pixels, so R = 2 for every pattern.</p>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>lit pixels</th><th class="n">B = sum of lit O</th><th class="n">B − ⟨B⟩</th></tr>
+<tr><td>P1</td><td>a, c</td><td class="n">1.6</td><td class="n">+0.7</td></tr>
+<tr><td>P2</td><td>b, c</td><td class="n">0.8</td><td class="n">−0.1</td></tr>
+<tr><td>P3</td><td>a, b</td><td class="n">1.2</td><td class="n">+0.3</td></tr>
+<tr><td>P4</td><td>c, d</td><td class="n">0.6</td><td class="n">−0.3</td></tr>
+<tr><td>P5</td><td>a, d</td><td class="n">1.0</td><td class="n">+0.1</td></tr>
+<tr><td>P6</td><td>b, d</td><td class="n">0.2</td><td class="n">−0.7</td></tr>
+</table></div>
+<p>⟨B⟩ = 5.4/6 = 0.9. Each pixel is lit in 3 of 6 patterns, so ⟨P(x)⟩ = 0.5 and P − ⟨P⟩ = ±0.5.</p>
+<ul>
+<li>Pixel a (lit in P1, P3, P5): G(a) = 0.5·[(0.7+0.3+0.1) − (−0.1−0.3−0.7)]/6 = <b>0.183</b></li>
+<li>Pixel c (lit in P1, P2, P4): G(c) = 0.5·[(0.7−0.1−0.3) − (0.3+0.1−0.7)]/6 = <b>0.050</b></li>
+<li>Pixel b (lit in P2, P3, P6): G(b) = 0.5·[(−0.1+0.3−0.7) − (0.7−0.3+0.1)]/6 = <b>−0.083</b></li>
+<li>Pixel d (lit in P4, P5, P6): G(d) = 0.5·[(−0.3+0.1−0.7) − (0.7−0.1+0.3)]/6 = <b>−0.150</b></li>
+</ul>
+<p>The ranking a &gt; c &gt; b &gt; d already matches the truth (1.0 &gt; 0.6 &gt; 0.2 &gt; 0.0). Calibrating: divide by σ² = 0.25 and add k = ⟨B⟩/⟨R⟩ = 0.9/2 = 0.45 → <b>1.18, 0.65, 0.12, −0.15</b>, clipped to <b>1.00, 0.65, 0.12, 0.00</b>. That is close to the true [1.0, 0.6, 0.2, 0.0]. (R is constant here, so DGI = GI in this tiny case.)</p>
+<h4>The same idea on a 32×32 toy "cell" with more and more random shots</h4>
+<div class="grid4" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="tile"><img src="guide_assets/toy_object.png" alt="toy object">Ground truth</div>
+<div class="tile"><img src="guide_assets/toy_dgi_50.png" alt="DGI 50">DGI, N=50<br>6.2 dB</div>
+<div class="tile"><img src="guide_assets/toy_dgi_200.png" alt="DGI 200">N=200<br>8.3 dB</div>
+<div class="tile"><img src="guide_assets/toy_dgi_1000.png" alt="DGI 1000">N=1,000<br>13.1 dB</div>
+<div class="tile"><img src="guide_assets/toy_dgi_5000.png" alt="DGI 5000">N=5,000<br>18.9 dB</div>
+</div>
+<p style="font-size:13.5px;color:var(--ink2)"><span class="tag illus">ILLUSTRATIVE</span> Toy simulation run for this guide (pure Python, the same calibrated DGI formula as the project, Bernoulli(0.5) patterns, seed 2026 in Python's <code>random</code>). The object is synthetic, not from the dataset. It shows the key behaviour: the picture emerges slowly and stays grainy even at 5,000 shots. These PSNR values are <b>not</b> project results.</p>
+</div></details>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section class="main-sec" id="s3">
+<h2><span class="secnum">3</span>Dataset and Measurement Pipeline</h2>
+<p>All facts below come from <code>scripts/microscopy_extension/ext_build_dataset.py</code>, <code>ext_build_pool.py</code>, <code>ext_common.py</code>, <code>outputs/extension_medmnist_microscopy/dataset/dataset_report.json</code> and <code>02_DiffTransFuse/src/dataset.py</code>.</p>
+
+<details open id="s3-data"><summary>3.1 Source data, categories, counts and splits</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Property</th><th>Value (verified)</th></tr>
+<tr><td>Source</td><td>MedMNIST+ v3, 64×64 versions of <b>BloodMNIST</b> (blood-cell microscopy, 8 cell classes) and <b>PathMNIST</b> (colon pathology tissue, 9 classes). Zenodo DOI 10.5281/zenodo.10519652, CC BY 4.0. Raw-file MD5s checked against Zenodo.</td></tr>
+<tr><td>Images used</td><td><b>10,000</b> = 5,000 blood + 5,000 tissue</td></tr>
+<tr><td>Split</td><td><b>7,000 train / 1,000 val / 2,000 test</b> (per subset 3,500 / 500 / 1,000), drawn from MedMNIST's <i>official</i> splits, stratified by class, seed 42</td></tr>
+<tr><td>Image size</td><td>64×64 (already that size in MedMNIST+ 64; no resizing)</td></tr>
+<tr><td>Grayscale conversion</td><td>uint8 sRGB → [0,1] → linear light (IEC 61966-2-1) → luminance Y = 0.2126R + 0.7152G + 0.0722B → clip to [0,1]</td></tr>
+<tr><td>Normalisation</td><td>None per image. O keeps its physical [0,1] transmission scale.</td></tr>
+<tr><td>Cleaning</td><td>11,524 candidates screened. <b>1 exact duplicate</b> removed (blood). <b>47 near-blank</b> images (std &lt; 0.005) excluded. Near-duplicate checks used pHash (all 8 flips/rotations), dHash and 32×32 normalised cross-correlation. 0 strong duplicate pairs remain in the final set.</td></tr>
+<tr><td>Domain note</td><td>PathMNIST's test split (CRC-VAL-HE-7K) comes from a different clinical centre than its training data, so tissue test images are a mild domain shift.</td></tr>
+</table></div>
+<p><b>Why convert to linear luminance?</b> A bucket detector adds up <i>physical light intensity</i>. sRGB pixel values are gamma-encoded for displays, so we undo the gamma to get linear light, then take luminance as the transmitted intensity. That makes O a physically sensible "transmission map".</p>
+<p><b>Why separate splits?</b> Training data teaches the model. Validation data picks the best epoch and checkpoint (model selection). Test data is touched <b>once</b> at the end for an unbiased estimate. If we chose models on the test set, we would overfit to it and report optimistic numbers. The code enforces this: <code>GIDataset</code> refuses <code>split='test'</code>, and the final evaluation asserts zero ID overlap between splits.</p>
+<figure><img src="guide_assets/dataset_contact_sheet.png" alt="MedMNIST contact sheet">
+<figcaption><b>Figure 3.1 · Dataset contact sheet</b> (<code>outputs/extension_medmnist_microscopy/dataset/contact_sheet.png</code>). The upper rows are BloodMNIST cell types; the lower rows are PathMNIST tissue types. Each pair shows the sRGB source and the 64×64 linear-luminance ghost-imaging object the simulator "sees".</figcaption>
+<div class="say">"We used 10,000 MedMNIST microscopy images, half blood cells and half tissue, converted to physical grayscale transmission, de-duplicated, and split 7,000 / 1,000 / 2,000."</div></figure>
+<div class="callout warn"><b class="t">Earlier onion study</b>Before MedMNIST, Stage 1 used onion-cell micrographs from Roboflow: 341 / 75 / 74 images after cleaning, de-duplication and field-of-view cropping (<code>src/build_v2_dataset.py</code>). Those images are <b>not</b> in the repository (permission pending); only metrics and plots are. Treat onion numbers as documented in <code>EXPERIMENTS.md</code>, not re-verifiable here.</div>
+</div></details>
+
+<details open id="s3-patterns"><summary>3.2 Random patterns, p = 0.5 and seeds</summary><div class="body">
+<p><b>Generation</b> (<code>src/ghost_imaging.py</code>): <code>rng = np.random.default_rng(seed); P = (rng.random((n,64,64)) &lt; 0.5).astype(uint8)</code>. Each pixel of each pattern is independently 1 with probability 0.5.</p>
+<p><b>Why Bernoulli?</b> It is the simplest binary random pattern. A DMD can only show on/off pixels, and independent pixels make the GI theory clean: E[G] = σ²·O.</p>
+<p><b>Why p = 0.5?</b> <span class="tag theory">REASONING</span> The useful signal is proportional to the pattern variance σ² = p(1−p), which is largest at p = 0.5 (0.25). Half the pixels lit also gives balanced patterns. The code uses p = 0.5 throughout (<code>p_on=0.5</code>). The repository does not include an experiment comparing other p values, so do not claim one.</p>
+<p><b>Why independent patterns?</b> If patterns were correlated, the correlation for pixel x would pick up contributions from its correlated neighbours, causing blur and bias, and the clean E[G] = σ²O result would fail. Independence makes every pattern a fresh, unbiased "probe".</p>
+<h4>Role of seeds: the exact rules used</h4>
+<div class="tw"><table>
+<tr><th>Use</th><th>Seed rule</th><th>Where</th></tr>
+<tr><td>Training pool</td><td>seed = 30,000,000 + 10,000·k + train_index, for k = 0…31 (<b>32 independent sequences per training image</b>)</td><td><code>ext_common.pool_seed</code></td></tr>
+<tr><td>Validation (model selection)</td><td>2040, 2041, 2042 (shared by all val images)</td><td><code>SELECTION_SEEDS</code></td></tr>
+<tr><td>Stage-1 test (E1 pass rule)</td><td>2026, 2027, 2028, 2029; independent 10k re-acquisition = seed + 7000</td><td><code>EVAL_SEEDS</code>, <code>RETEST_OFFSET</code></td></tr>
+<tr><td>Stage-2 final test (E1–E4 comparison)</td><td>3040, 3041, 3042</td><td><code>evaluate_final_test.py</code></td></tr>
+<tr><td>Dataset sampling</td><td>42</td><td><code>ext_build_dataset.py</code></td></tr>
+<tr><td>Network training</td><td>master seed 0</td><td>configs</td></tr>
+</table></div>
+<p>A seed makes "random" reproducible: the same seed always regenerates the same patterns, so we never need to store billions of pattern pixels. Different seed ranges for train, val and test ensure the network never sees test patterns during training. This tests generalisation to <i>new measurements</i>, not just new images.</p>
+</div></details>
+
+<details open><summary>3.3 Buckets → DGI → different shot counts</summary><div class="body">
+<p>The project uses <code>StreamingDGI</code> (<code>src/reconstruction.py</code>; re-implemented identically in <code>evaluate_final_test.py</code>). Patterns are generated in batches of 500. For every batch it updates running sums of B, R, P, B·P and R·P. Whenever the shot count reaches 500, 1,000, 2,000, 5,000 or 10,000 it reads out the calibrated DGI and clips it to [0,1]. Patterns are never stored.</p>
+<div class="callout ok"><b class="t">Nested prefixes</b>N = 500 uses patterns 1–500, and N = 1,000 uses patterns 1–1,000 of the <i>same</i> sequence, and so on. The N = 500 input is the first half of the N = 1,000 measurement, so differences between shot counts come from N alone, not from different random draws.</div>
+<p><b>Noise:</b> all E1 (MedMNIST noise-free), E2, E3 and E4 results use <b>noise-free</b> buckets. Only the Stage-1 Poisson experiment adds noise (Section 4.6).</p>
+<h4>Complete process with one number trail</h4>
+<div class="pipeline">
+  <div class="step"><b>Original image</b>blood_test_002765, RGB 64×64</div><div class="arr">→</div>
+  <div class="step"><b>Preprocessing</b>linear luminance O ∈ [0,1]</div><div class="arr">→</div>
+  <div class="step"><b>Patterns</b>seed 3040, 1,000 Bernoulli(0.5) masks</div><div class="arr">→</div>
+  <div class="step"><b>Buckets</b>1,000 numbers Bᵢ, plus Rᵢ</div><div class="arr">→</div>
+  <div class="step"><b>DGI</b>Ô_DGI, clipped [0,1]; dataset mean PSNR 11.66 dB at N=1,000</div><div class="arr">→</div>
+  <div class="step"><b>Network input</b>tensor [1,1,64,64]</div><div class="arr">→</div>
+  <div class="step"><b>Output</b>Ô [1,1,64,64]; mean PSNR 22.80 dB (E1)</div><div class="arr">→</div>
+  <div class="step"><b>Evaluation</b>PSNR / SSIM / MSE / r / edge-r vs O</div>
+</div>
+<p>Numerical sanity check from the toy run: the bucket values (352–378) cluster around half the object's total (695.5/2 ≈ 348), as expected when half the pixels are lit. The information sits in the <i>small fluctuations</i> around that mean, which is why so many shots are needed.</p>
+<figure><img src="guide_assets/final_test_N1000_0000.png" alt="Input target pairs">
+<figcaption><b>Figure 3.2 · An actual input/target pair from the final test</b> (<code>02_DiffTransFuse/reports/final_test_evaluation/figures/test_N1000_0000.png</code>). The far left is the DGI-1,000 <b>network input</b>; the far right is the <b>ground-truth target</b>. The panels between are model outputs (Section 6). Notice how little of the cell is visible in DGI-1,000.</figcaption></figure>
+</div></details>
+
+<details open id="s3-pool"><summary>3.4 How the final training dataset is prepared</summary><div class="body">
+<ul>
+<li><b>Training pool</b> <code>pool_train.npy</code>: shape <b>(7000, 32, 5, 64, 64)</b>, float32 = image × pattern sequence k × shot count {500, 1k, 2k, 5k, 10k} × H × W.</li>
+<li><b>Each epoch:</b> every training image is used once, with one of its 32 DGI realisations. E1 picks k by <code>default_rng([0, epoch])</code>; E2–E4's <code>GIDataset</code> picks k randomly per item with <code>torch.randint</code>. This acts as data augmentation: the network sees the same cell under many different measurement noises and learns to ignore the noise.</li>
+<li><b>Validation set</b> <code>selection_val.npz</code>: 1,000 val images × 3 seeds (2040–2042) × 5 shot counts = 3,000 pairs per N.</li>
+<li><b>Target:</b> the clean object O ("clean target" design). Stage 1 also trained an alternative "DGI-10k target" design (Section 4.6).</li>
+<li><b>Test set:</b> never loaded during training. The final evaluation generates DGI on the fly for 2,000 test images × 3 seeds = 6,000 pairs per N.</li>
+</ul>
+</div></details>
+</section>
+
+<!-- ================= SECTION 4 ================= -->
+<section class="main-sec" id="s4">
+<h2><span class="secnum">4</span>Baseline Reconstruction: E1 U-Net</h2>
+
+<details open><summary>4.1 Why a baseline, and why U-Net?</summary><div class="body">
+<p>A <b>baseline</b> is the simple, well-understood method that every new idea must beat. Without it, we cannot tell whether a fancy model actually helps. Our two baselines are <b>DGI</b> (no learning) and <b>E1 U-Net</b> (simple deep learning).</p>
+<p><b>U-Net</b> (Ronneberger et al., 2015) is a convolutional network shaped like a "U". The left side shrinks the image to understand <i>what</i> is there. The right side grows it back to say <i>where</i> things are. Skip connections pass fine details straight across. Image-to-image tasks (denoising, segmentation, reconstruction) need the output to line up pixel-for-pixel with the input, and the U shape does exactly that.</p>
+</div></details>
+
+<details open id="s4-arch"><summary>4.2 Architecture, layer by layer (verified from <code>src/unet_gi.py</code>)</summary><div class="body">
+<figure><img src="guide_assets/unet_architecture.png" alt="U-Net architecture">
+<figcaption><b>Figure 4.1 · E1 UNetGI</b> (repository figure). Base width 32, depth 3, 1,925,025 parameters. Each box = [Conv3×3 → ReLU] × 2. Down = MaxPool 2×2; up = ConvTranspose 2×2. Dashed = skip connection by concatenation. 1×1 conv head with linear output, and no normalisation layers.</figcaption>
+<div class="say">"Our baseline is a standard three-level U-Net with 1.9 million parameters. It takes the noisy DGI image and outputs the clean image directly in one forward pass."</div></figure>
+<div class="tw"><table>
+<tr><th>Stage</th><th>Operation</th><th>Output shape [C, H, W]</th></tr>
+<tr><td>Input</td><td>calibrated DGI-N, clipped [0,1]</td><td>[1, 64, 64]</td></tr>
+<tr><td>enc1</td><td>Conv3×3(1→32)+ReLU, Conv3×3(32→32)+ReLU → saved as skip1</td><td>[32, 64, 64]</td></tr>
+<tr><td>pool</td><td>MaxPool 2×2</td><td>[32, 32, 32]</td></tr>
+<tr><td>enc2</td><td>2× Conv3×3+ReLU (32→64) → skip2</td><td>[64, 32, 32]</td></tr>
+<tr><td>pool</td><td>MaxPool 2×2</td><td>[64, 16, 16]</td></tr>
+<tr><td>enc3</td><td>2× Conv3×3+ReLU (64→128) → skip3</td><td>[128, 16, 16]</td></tr>
+<tr><td>pool</td><td>MaxPool 2×2</td><td>[128, 8, 8]</td></tr>
+<tr><td>bottleneck</td><td>2× Conv3×3+ReLU (128→256)</td><td>[256, 8, 8]</td></tr>
+<tr><td>up3 + dec3</td><td>ConvTranspose2×2 (256→128), concat skip3 → 256 ch, 2× Conv3×3+ReLU → 128</td><td>[128, 16, 16]</td></tr>
+<tr><td>up2 + dec2</td><td>ConvT (128→64), concat skip2 → 128, convs → 64</td><td>[64, 32, 32]</td></tr>
+<tr><td>up1 + dec1</td><td>ConvT (64→32), concat skip1 → 64, convs → 32</td><td>[32, 64, 64]</td></tr>
+<tr><td>head</td><td>Conv1×1 (32→1), <b>linear</b> (no sigmoid)</td><td>[1, 64, 64]</td></tr>
+</table></div>
+<h4>The building blocks in plain words</h4>
+<ul>
+<li><b>Convolution (3×3):</b> a small 3×3 window of learned weights slides over the image and computes a weighted sum at every position. One filter might learn "dark-to-bright edge", another "smooth blob". 32 filters produce 32 feature maps (channels).</li>
+<li><b>Feature extraction:</b> stacking convolutions builds up from edges, to textures, to cell-shaped structures.</li>
+<li><b>Downsampling (MaxPool 2×2):</b> keeps the largest value in each 2×2 block, halving height and width. The network then sees a wider area per pixel (bigger "receptive field") at lower cost.</li>
+<li><b>Bottleneck (8×8×256):</b> the most compressed, most "global" representation, summarising the whole cell layout.</li>
+<li><b>Upsampling (transposed convolution 2×2, stride 2):</b> a learned operation that doubles height and width.</li>
+<li><b>Skip connections:</b> encoder feature maps are <i>concatenated</i> onto the decoder at the same resolution. Fine detail lost by pooling (exact edge positions) comes straight back. Without skips, outputs would be blurrier.</li>
+<li><b>Activation (ReLU):</b> max(0, x). It adds non-linearity so the network can learn complex mappings, not just a linear filter.</li>
+<li><b>Output layer:</b> 1×1 conv, linear. The output is on the same physical [0,1] scale as the target and is clipped to [0,1] only for metrics and images, never inside the loss.</li>
+<li><b>Initialisation:</b> Kaiming-normal weights, zero biases.</li>
+</ul>
+<div class="diagram"><svg viewBox="0 0 820 170" role="img" aria-label="Skip connection illustration">
+<text x="410" y="20" text-anchor="middle" font-weight="700" font-size="14">Skip connection at one level (concatenation)</text>
+<rect class="box" x="20" y="50" width="150" height="50" rx="8"/><text x="95" y="80" text-anchor="middle" font-size="13">enc3: [128,16,16]</text>
+<rect class="box2" x="20" y="115" width="150" height="40" rx="8"/><text x="95" y="140" text-anchor="middle" font-size="12">bottleneck [256,8,8]</text>
+<rect class="box2" x="230" y="115" width="170" height="40" rx="8"/><text x="315" y="140" text-anchor="middle" font-size="12">ConvT 2×2 → [128,16,16]</text>
+<rect class="box3" x="460" y="75" width="150" height="55" rx="8"/><text x="535" y="100" text-anchor="middle" font-size="13">concat</text><text x="535" y="117" text-anchor="middle" font-size="12">[256,16,16]</text>
+<rect class="box" x="660" y="75" width="145" height="55" rx="8"/><text x="732" y="100" text-anchor="middle" font-size="12">2× Conv3×3+ReLU</text><text x="732" y="117" text-anchor="middle" font-size="12">→ [128,16,16]</text>
+<line class="ln" x1="170" y1="135" x2="228" y2="135" marker-end="url(#ah)"/><line class="ln" x1="400" y1="135" x2="458" y2="112" marker-end="url(#ah)"/>
+<path class="lns" d="M170 75 H430 L458 92" marker-end="url(#ah)"/><text x="300" y="68" text-anchor="middle" font-size="11" class="muted">skip: fine spatial detail, copied unchanged</text>
+<line class="ln" x1="610" y1="102" x2="658" y2="102" marker-end="url(#ah)"/>
+</svg></div>
+</div></details>
+
+<details open id="s4-train"><summary>4.3 Loss, training, validation and testing</summary><div class="body">
+<div class="formula"><span class="lbl">Loss: mean squared error (nn.MSELoss on raw, unclipped output)</span>L<sub>MSE</sub> = (1/HW) Σ<sub>x</sub> ( Ô(x) − O(x) )²</div>
+<div class="tw"><table>
+<tr><th>Setting (E1, verified)</th><th>Value</th></tr>
+<tr><td>Optimizer</td><td>Adam, learning rate 1e-4</td></tr>
+<tr><td>Batch size</td><td>16</td></tr>
+<tr><td>Epochs</td><td>max 80, early stopping patience 10 on validation (selection) MSE</td></tr>
+<tr><td>Seed</td><td>master seed 0; CUDA with <code>torch.use_deterministic_algorithms(True)</code></td></tr>
+<tr><td>Models</td><td>one separate model per shot count (N = 500, 1k, 2k, 5k)</td></tr>
+<tr><td>Best epochs</td><td>79 / 80 / 59 / 79 for N = 500 / 1k / 2k / 5k (N=2k stopped early at epoch 69). Most best checkpoints are at the 80-epoch cap, so these models might have improved slightly with longer training.</td></tr>
+<tr><td>Wall time</td><td>~29–33 min per model (<code>training_report.json</code>)</td></tr>
+</table></div>
+<p><b>How the model learns, in simple language:</b> show it a noisy DGI image and ask for its guess. Measure how wrong the guess is (MSE). Compute, for every one of the 1.9 M weights, which direction would make the error smaller (backpropagation). Nudge all weights a tiny bit in that direction (Adam). Repeat for 7,000 images per epoch and up to 80 epochs. Because each epoch shows each cell with a <i>different</i> random measurement, the network cannot memorise the noise. It learns what cells look like and how DGI noise looks, and separates them.</p>
+<p><b>Validation:</b> after every epoch, compute MSE on the 3,000 validation pairs (no weight updates). Keep the checkpoint with the lowest validation loss (<code>best.pt</code>), and stop if no improvement for 10 epochs.</p>
+<p><b>Testing:</b> only after checkpoints were frozen (MD5 hashes), run <b>once</b> on the test images with unseen pattern seeds.</p>
+<figure><img src="guide_assets/e1_N1000_loss_curves.png" alt="E1 loss curves">
+<figcaption><b>Figure 4.2 · E1 training curves at N = 1,000</b> (<code>outputs/extension_medmnist_microscopy/models/target_clean/model_1000/loss_curves.png</code>). Train and validation MSE drop from about 0.5 to about 0.0076 within a few epochs and stay close together. The dashed line is conventional DGI-1,000 MSE (0.0959). The small train/val gap suggests no strong overfitting, and the U-Net error is about 12× lower than DGI's.</figcaption>
+<div class="say">"Training and validation loss track each other closely, so the model is not memorising; and its error is more than ten times lower than DGI at the same number of shots."</div></figure>
+</div></details>
+
+<details open><summary>4.4 Example input, ground truth and prediction</summary><div class="body">
+<figure><img src="guide_assets/unet_comparison_grid.png" alt="U-Net comparison grid">
+<figcaption><b>Figure 4.3 · U-Net vs DGI across shot counts</b> (<code>docs/images/unet_comparison_grid.png</code>, held-out MedMNIST+ test images). Each row is a sample (blood or tissue). Columns show the target, DGI at N = 500–5,000, the matching U-Net outputs, and DGI-10,000. U-Net outputs at 1,000 shots look cleaner than DGI at 10,000 shots, but fine texture is smoothed.</figcaption>
+<div class="say">"Look at the DGI column: almost pure noise at 500 shots. The U-Net recovers the cell shape even there; what it loses is fine texture, especially in tissue."</div></figure>
+<p>Pixel error maps for E1 and the other models are in <a href="#s6-gallery">Section 6.6</a>.</p>
+</div></details>
+
+<details open id="s4-results"><summary>4.5 Stage-1 E1 results on the MedMNIST test set (pass rule)</summary><div class="body">
+<p><b>Pass rule (fixed before training):</b> compare U-Net-N against conventional DGI at 10,000 shots on the same test images. U-Net-N "passes" if the paired 95% bootstrap lower bound (2,000 resamples over images) is ≥ −0.02 for SSIM <b>and</b> ≥ −0.01 for Pearson r. In words: "not meaningfully worse than DGI-10,000". Test seeds 2026–2029, 2,000 images × 4 sequences = 8,000 pairs.</p>
+<div class="tw"><table>
+<tr><th>N</th><th class="n">U-Net PSNR</th><th class="n">U-Net SSIM</th><th class="n">DGI-N PSNR</th><th class="n">DGI-N SSIM</th><th>Pass vs DGI-10k (all)</th><th>blood</th><th>tissue</th></tr>
+<tr><td>500</td><td class="n">21.33</td><td class="n">0.583</td><td class="n">10.00</td><td class="n">0.139</td><td class="lo">No (Pearson-r bound −0.048)</td><td class="hi">Yes</td><td class="lo">No</td></tr>
+<tr><td>1,000</td><td class="n">22.88</td><td class="n">0.671</td><td class="n">11.67</td><td class="n">0.204</td><td class="hi">Yes</td><td class="hi">Yes</td><td class="lo">No</td></tr>
+<tr><td>2,000</td><td class="n">24.43</td><td class="n">0.741</td><td class="n">13.76</td><td class="n">0.291</td><td class="hi">Yes</td><td class="hi">Yes</td><td class="lo">No</td></tr>
+<tr><td>5,000</td><td class="n">26.66</td><td class="n">0.821</td><td class="n">17.02</td><td class="n">0.427</td><td class="hi">Yes</td><td class="hi">Yes</td><td class="hi">Yes</td></tr>
+<tr><td>DGI-10,000</td><td class="n" colspan="2">reference</td><td class="n">19.70</td><td class="n">0.534</td><td colspan="3"></td></tr>
+</table></div>
+<p style="font-size:13.5px">Source: <code>outputs/extension_medmnist_microscopy/results/target_clean/test/aggregate_metrics.csv</code> and <code>comparisons.csv</code>. These Stage-1 numbers use seeds 2026–2029 and differ slightly from the Stage-2 final-test numbers (seeds 3040–3042, e.g. E1 PSNR 21.21 at N=500). Both are valid; they are different random measurement draws.</p>
+<p><b>Interpretation:</b> on all images, U-Net-1,000 is at least as good as DGI-10,000. That is the <b>10× measurement reduction</b>. Blood cells (simple round shapes) already pass at 500 shots (20×). Tissue (fine fibrous texture) needs 5,000, because the U-Net smooths texture that DGI-10,000 partly keeps.</p>
+<figure><img src="guide_assets/ssim_vs_shots_extension.png" alt="SSIM vs shots extension">
+<figcaption><b>Figure 4.4 · SSIM vs shots, Stage-1 test</b> (<code>docs/images/ssim_vs_shots_extension.png</code>). Green = U-Net, grey = DGI-N, dashed = DGI-10,000. For all images and blood, the U-Net is above the DGI-10,000 line from N = 500. For tissue it crosses only between 1,000 and 2,000 on mean SSIM (the strict pass rule needs 5,000).</figcaption></figure>
+</div></details>
+
+<details><summary>4.6 Other Stage-1 work: onion study, DGI-10k target, Poisson noise</summary><div class="body">
+<ul>
+<li><b>Onion study</b> <span class="tag done">DONE</span> (documented, data not in repo): AI-1,000 passed against an independent 10,000-shot acquisition (10×). Gaussian-smoothed DGI first passed at 2,000 and raw DGI at 5,000.</li>
+<li><b>Two training designs:</b> "clean target" (DGI-N → original object; used for E1 in Stage 2) and "DGI-10k target" (DGI-N → 10,000-shot DGI of the same acquisition). Minimum passing N on MedMNIST: clean 1,000 / blood 500 / tissue 5,000; DGI-10k target 1,000 / 500 / 2,000. Smoothed DGI 2,000 / 1,000 / 2,000; raw DGI 5,000 everywhere (<code>EXPERIMENTS.md</code>).</li>
+<li><b>Poisson bucket noise</b> <span class="tag done">DONE</span>: every bucket B becomes B′ = Poisson(s·B)/s, with s chosen so the noise standard deviation is f × the shot-to-shot spread of the bucket signal, for f = 5%, 10%, 30% (<code>scripts/poisson_noise/ext_poisson_common.py</code>). 12 clean-target U-Nets were retrained. On all images the U-Net still passes at 1,000 shots at every noise level. <b>This noise was not used in E2–E4.</b></li>
+</ul>
+<figure><img src="guide_assets/ssim_vs_shots_poisson.png" alt="SSIM vs shots Poisson">
+<figcaption><b>Figure 4.5 · SSIM vs shots with Poisson bucket noise</b> (<code>docs/images/ssim_vs_shots_poisson.png</code>), f = 5%, 10%, 30%. The U-Net keeps its advantage over DGI at all three levels.</figcaption></figure>
+<figure><img src="guide_assets/medmnist_reconstruction_examples.png" alt="Reconstruction examples noise">
+<figcaption><b>Figure 4.6 · Examples without and with 30% Poisson bucket noise</b> (<code>docs/images/medmnist_reconstruction_examples.png</code>), with per-image SSIM. Noise hurts the tissue sample most (U-Net-1,000 SSIM 0.612 → 0.491).</figcaption></figure>
+</div></details>
+
+<details><summary>4.7 Why the baseline matters for everything that follows</summary><div class="body">
+<p>E1 is frozen: its checkpoints are never retrained, and all E2–E4 models use exactly the same data pool, validation set and test protocol. Any difference from E1 can therefore be blamed on the <b>change we made</b> (loss, architecture), not on different data. E1 also sets a high bar: at N = 1,000 it is already 11 dB above DGI. Later models compete for the last fraction of a dB.</p>
+</div></details>
+</section>
+
+<!-- ================= SECTION 5 ================= -->
+<section class="main-sec" id="s5">
+<h2><span class="secnum">5</span>Advanced Experiments and Architectures</h2>
+<p>The development journey in chronological order: <b>E1 → E2 → E3 → E4</b>. Every Stage-2 model trains on the same frozen pool (7,000 train images × 32 DGI realisations) and is selected on the same 3,000 validation pairs. The numbers in this section are <b>validation</b> results (<code>02_DiffTransFuse/results/*/summary.json</code>). Held-out test results are in Section 6.</p>
+
+<div class="callout"><b class="t">The story in one line each</b>
+<b>E1</b> strong U-Net baseline → <b>E2</b> "can a better loss fix blur?": SSIM up a little, PSNR down a little → <b>E3</b> "can diffusion add detail?": no, 2–3 dB worse and very slow → <b>E4</b> "can we reuse the diffusion encoder in a fast single-pass transformer decoder?": yes, best on test, but only slightly better than E1.</div>
+
+<details open><summary>5.1 E1: Baseline U-Net (recap)</summary><div class="body">
+<p>UNetGI, 1,925,025 parameters, MSE loss, Adam 1e-4, 80 epochs max (Section 4). Validation PSNR: <b>20.93 / 22.52 / 24.12 / 26.31 dB</b> and SSIM 0.560 / 0.653 / 0.728 / 0.813 at N = 500 / 1k / 2k / 5k. Its visible weakness is <b>over-smoothing</b>: edges and fine texture are soft. Edge correlation (edge-r 0.555 at N=500) is much lower than pixel correlation (r 0.799). That observation motivated E2.</p>
+</div></details>
+
+<details open id="s5-e2"><summary>5.2 E2: Loss-function experiments (E2a, E2b, E2c)</summary><div class="body">
+<p><b>Why:</b> MSE punishes the average squared error. When the network is unsure where an edge is, the MSE-optimal answer is to <i>average</i> the possibilities, which makes a blurry edge. Losses that reward structure or edges might counter that.</p>
+<p><b>What changed vs E1:</b> only the loss. The architecture is the same UNetGI (base 32, depth 3), with Adam 1e-4, batch 16, 80 epochs max and patience 10 (<code>train_e2.py</code>, <code>configs/e2*.yaml</code>).</p>
+<div class="formula"><span class="lbl">Combined loss (<code>src/losses_v2.py: combined_loss</code>)</span>L = MSE(Ô, O) + λ<sub>ssim</sub>·(1 − SSIM(Ô, O)) + λ<sub>edge</sub>·‖Sobel(Ô) − Sobel(O)‖<sub>1</sub></div>
+<ul>
+<li><b>SSIM loss</b> = 1 − SSIM, with an 11×11 Gaussian window (σ = 1.5) and C1 = 0.01², C2 = 0.03². It rewards matching local brightness, contrast and structure.</li>
+<li><b>Edge loss</b> = L1 difference between Sobel edge-magnitude maps (|Gx| + |Gy|). It rewards sharp, correctly placed edges.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Variant</th><th>λ_ssim</th><th>λ_edge</th><th class="n">ΔPSNR vs E1 (val, dB)<br>N=500 / 1k / 2k / 5k</th><th class="n">ΔSSIM vs E1 (val)<br>N=500 / 1k / 2k / 5k</th></tr>
+<tr><td>E2a MSE+SSIM</td><td>0.1</td><td>0</td><td class="n">−0.12 / −0.11 / −0.09 / −0.12</td><td class="n hi">+0.028 / +0.019 / +0.015 / +0.007</td></tr>
+<tr><td>E2b MSE+edge</td><td>0</td><td>0.05</td><td class="n">−0.11 / −0.12 / −0.10 / −0.12</td><td class="n">+0.005 / +0.004 / +0.002 / −0.002</td></tr>
+<tr><td>E2c MSE+SSIM+edge</td><td>0.1</td><td>0.05</td><td class="n">−0.08 / −0.13 / −0.12 / −0.10</td><td class="n hi">+0.026 / +0.018 / +0.014 / +0.007</td></tr>
+</table></div>
+<p style="font-size:13.5px">Derived from validation means: E1 PSNR 20.934/22.524/24.119/26.312, SSIM 0.5602/0.6530/0.7278/0.8129; E2a 20.818/22.410/24.030/26.196, 0.5882/0.6716/0.7424/0.8197; E2b 20.822/22.402/24.017/26.193, 0.5655/0.6569/0.7297/0.8110; E2c 20.856/22.391/23.995/26.217, 0.5858/0.6714/0.7420/0.8194.</p>
+<p><b>Results:</b> every E2 variant <b>lost ~0.1 dB PSNR</b>. The SSIM term raised SSIM (+0.007 to +0.028). The edge term alone did almost nothing, and edge-r barely moved (E2b 0.550 vs E1 0.555 at N=500). E2a was carried forward because it gave the clearest SSIM gain with the simplest loss.</p>
+<p><b>Why optimising one metric can reduce another:</b> PSNR is a pure function of MSE, so the MSE-only model (E1) is, by construction, the one aiming for the best PSNR. Adding any other term pulls the solution away from the MSE minimum. It might make local structure look more like the target (higher SSIM), but the average squared error goes up slightly (lower PSNR). The metrics reward different things.</p>
+<p><b>Lesson:</b> loss engineering on the same network moves you along a PSNR–SSIM trade-off; it does not lift both. A real improvement needs more information or a better architecture.</p>
+</div></details>
+
+<details open id="s5-e3"><summary>5.3 E3: Residual diffusion experiment (E3a, E3b)</summary><div class="body">
+<p><b>Why:</b> diffusion models are state of the art for generating realistic images and textures. Since E1 over-smooths, a generative model might recover the fine detail.</p>
+<h4>What is a diffusion model?</h4>
+<p>Take a clean image and add a little Gaussian noise, then more, for T = 1,000 steps until it is pure noise. That is the <b>forward process</b>. Train a network to predict the noise that was added at any step. At inference, start from pure noise and repeatedly remove the predicted noise. That is the <b>reverse process</b>, and an image appears. With conditioning (here the DGI image), the generated image is guided to match the measurement.</p>
+<h4>Residual learning</h4>
+<p>Instead of generating the whole image O, E3 generates the <b>residual r₀ = O − DGI</b>, the correction that must be added to DGI. The idea is that DGI already contains the coarse structure, so the model only has to learn what is missing. Final output: Ô = clip(DGI + r̂₀).</p>
+<div class="formula"><span class="lbl">Forward process (<code>src/diffusion.py: q_sample</code>)</span>r<sub>t</sub> = √ᾱ<sub>t</sub> · r<sub>0</sub> + √(1−ᾱ<sub>t</sub>) · ε,  ε ~ N(0, I),  ᾱ<sub>t</sub> = Π<sub>s≤t</sub>(1 − β<sub>s</sub>),  β = linspace(1e-4, 0.02, 1000)</div>
+<div class="formula"><span class="lbl">Training loss</span>E3a: L = | ε̂<sub>θ</sub>([r<sub>t</sub>, DGI], t) − ε |<sub>1</sub>   &nbsp;&nbsp; E3b: L + 0.1·(1 − SSIM(DGI + r̂<sub>0</sub>, O))</div>
+<div class="formula"><span class="lbl">DDIM step (η = 0), 100 steps from t = 999 to 0</span>r̂<sub>0</sub> = (r<sub>t</sub> − √(1−ᾱ<sub>t</sub>) ε̂)/√ᾱ<sub>t</sub>  ;  r<sub>t′</sub> = √ᾱ<sub>t′</sub> r̂<sub>0</sub> + √(1−ᾱ<sub>t′</sub>) ε̂</div>
+<p><b>DDIM sampling</b> (Denoising Diffusion Implicit Models) is a faster, deterministic reverse process that skips steps: we use 100 of the 1,000 timesteps. "Deterministic" means that once the starting noise r_T is drawn, every step is fixed. Note that the code draws r_T with <code>torch.randn</code>, so the starting point itself is random.</p>
+<h4>Architecture: DiffusionUNet (<code>src/unet_diffusion.py</code>), 2,999,393 parameters</h4>
+<div class="diagram"><svg viewBox="0 0 900 300" role="img" aria-label="E3 diffusion U-Net architecture">
+<text x="450" y="20" text-anchor="middle" font-weight="700" font-size="15">E3 DiffusionUNet: predicts noise ε̂ from [r_t, DGI] and timestep t</text>
+<rect class="box2" x="10" y="45" width="120" height="50" rx="8"/><text x="70" y="66" text-anchor="middle" font-size="12">input [2,64,64]</text><text x="70" y="82" text-anchor="middle" font-size="11" class="muted">ch0 = r_t, ch1 = DGI</text>
+<rect class="box" x="150" y="45" width="110" height="50" rx="8"/><text x="205" y="66" text-anchor="middle" font-size="12">enc1 ResBlock</text><text x="205" y="82" text-anchor="middle" font-size="11" class="muted">32 @ 64×64</text>
+<rect class="box" x="210" y="115" width="110" height="50" rx="8"/><text x="265" y="136" text-anchor="middle" font-size="12">enc2 ResBlock</text><text x="265" y="152" text-anchor="middle" font-size="11" class="muted">64 @ 32×32</text>
+<rect class="box" x="270" y="185" width="110" height="50" rx="8"/><text x="325" y="206" text-anchor="middle" font-size="12">enc3 ResBlock</text><text x="325" y="222" text-anchor="middle" font-size="11" class="muted">128 @ 16×16</text>
+<rect class="box2" x="395" y="240" width="110" height="50" rx="8"/><text x="450" y="261" text-anchor="middle" font-size="12">mid ResBlock</text><text x="450" y="277" text-anchor="middle" font-size="11" class="muted">256 @ 8×8</text>
+<rect class="box" x="520" y="185" width="110" height="50" rx="8"/><text x="575" y="206" text-anchor="middle" font-size="12">dec3</text><text x="575" y="222" text-anchor="middle" font-size="11" class="muted">128 @ 16×16</text>
+<rect class="box" x="580" y="115" width="110" height="50" rx="8"/><text x="635" y="136" text-anchor="middle" font-size="12">dec2</text><text x="635" y="152" text-anchor="middle" font-size="11" class="muted">64 @ 32×32</text>
+<rect class="box" x="640" y="45" width="110" height="50" rx="8"/><text x="695" y="66" text-anchor="middle" font-size="12">dec1</text><text x="695" y="82" text-anchor="middle" font-size="11" class="muted">32 @ 64×64</text>
+<rect class="box2" x="770" y="45" width="120" height="50" rx="8"/><text x="830" y="66" text-anchor="middle" font-size="12">Conv3×3 → ε̂</text><text x="830" y="82" text-anchor="middle" font-size="11" class="muted">[1,64,64] linear</text>
+<line class="ln" x1="130" y1="70" x2="148" y2="70" marker-end="url(#ah)"/>
+<line class="ln" x1="220" y1="95" x2="245" y2="113" marker-end="url(#ah)"/><line class="ln" x1="280" y1="165" x2="305" y2="183" marker-end="url(#ah)"/><line class="ln" x1="350" y1="235" x2="400" y2="250" marker-end="url(#ah)"/>
+<line class="ln" x1="500" y1="250" x2="545" y2="236" marker-end="url(#ah)"/><line class="ln" x1="600" y1="185" x2="620" y2="166" marker-end="url(#ah)"/><line class="ln" x1="660" y1="115" x2="680" y2="96" marker-end="url(#ah)"/><line class="ln" x1="750" y1="70" x2="768" y2="70" marker-end="url(#ah)"/>
+<path class="lns" d="M260 60 H638"/><path class="lns" d="M320 130 H578"/><path class="lns" d="M380 200 H518"/>
+<text x="450" y="54" text-anchor="middle" font-size="11" class="muted">skip (concat)</text>
+<rect class="box3" x="10" y="220" width="230" height="62" rx="8"/><text x="125" y="241" text-anchor="middle" font-size="12">timestep t → sinusoidal(128) → MLP</text><text x="125" y="258" text-anchor="middle" font-size="11" class="muted">added inside every ResBlock</text><text x="125" y="273" text-anchor="middle" font-size="11" class="muted">ResBlock: Conv-GN-SiLU(+t)-Conv-GN-SiLU + skip</text>
+<text x="450" y="112" text-anchor="middle" font-size="11" class="muted">down: Conv4×4 stride 2 · up: ConvT4×4 stride 2</text>
+</svg></div>
+<p><b>Training</b> (<code>train_e3.py</code>, <code>configs/e3a_eps_only.yaml</code>): AdamW 1e-4, batch 16, max 100 epochs, patience 15, gradient clipping 1.0, seed 0. The best checkpoint was chosen by validation <i>noise</i> loss (L1 on ε at random timesteps), not by image PSNR. Best epochs (E3a): 66 / 38 / 63 / 38. Each run took ~1–1.5 h.</p>
+<div class="tw"><table>
+<tr><th>Validation PSNR (dB)</th><th class="n">N=500</th><th class="n">1,000</th><th class="n">2,000</th><th class="n">5,000</th></tr>
+<tr><td>E1</td><td class="n">20.93</td><td class="n">22.52</td><td class="n">24.12</td><td class="n">26.31</td></tr>
+<tr><td>E3a (ε, L1)</td><td class="n lo">18.13</td><td class="n lo">19.88</td><td class="n lo">21.76</td><td class="n lo">24.12</td></tr>
+<tr><td>E3b (ε + 0.1 SSIM)</td><td class="n lo">18.45</td><td class="n lo">19.67</td><td class="n lo">21.72</td><td class="n lo">24.10</td></tr>
+<tr><td>E3a − E1</td><td class="n">−2.80</td><td class="n">−2.65</td><td class="n">−2.36</td><td class="n">−2.19</td></tr>
+</table></div>
+<p><b>Result:</b> diffusion <b>underperformed</b> the baseline by 2.2–2.8 dB on every shot count, and SSIM was lower too. It is also very slow: 275 ms per image for 100 DDIM steps vs 1.05 ms for E1 (final-test benchmark).</p>
+<p><b>Why it failed</b> (explanations from <code>E3_DESIGN_AND_VALIDATION.md</code>; they are hypotheses, not each proven by ablation):</p>
+<ol>
+<li>The task is close to deterministic. DGI is already a noisy version of the <i>same</i> image, so a direct single-pass mapping is easier to learn than iterative generation from pure noise.</li>
+<li>Errors accumulate over 100 sequential steps; small ε errors are amplified by 1/√ᾱ_t at large t.</li>
+<li>The model is trained on single (r_t, t) pairs but used in a long chain (exposure mismatch).</li>
+<li>It must learn the whole noise schedule as well as the reconstruction.</li>
+<li>Generative diffusion shines at producing plausible <i>new</i> detail. Pixel-accuracy metrics (PSNR) penalise any detail that is not exactly right.</li>
+</ol>
+<p>A further factor visible in the code: checkpoint selection used the noise-prediction loss, which is only indirectly linked to final image quality. <span class="tag unver">NOT TESTED</span></p>
+<div class="callout warn"><b class="t">How to describe E3 honestly</b>"E3 was a negative result: residual diffusion did not beat a direct U-Net for 64×64 low-shot GI. Its encoder was then reused as a frozen feature extractor in E4."</div>
+</div></details>
+
+<details open id="s5-e4"><summary>5.4 E4: TransFusionNet (DiffTransFuse Stage 2): transformer-based architecture</summary><div class="body">
+<p><b>Why:</b> E3 was slow and inaccurate, but its encoder had been trained on the same data. The "DiffTransFuse" idea: <b>freeze the E3 encoder</b>, then train a new <b>single-pass decoder</b> with a <b>transformer bottleneck</b>, removing the 100-step sampling loop. The transformer was added so the model can relate distant parts of the image (for example both sides of a cell) at the 8×8 bottleneck.</p>
+
+<h4>Transformer concepts, plainly</h4>
+<ul>
+<li><b>Tokens:</b> the encoder's bottleneck is a 256-channel 8×8 grid. We flatten it into <b>64 tokens</b>, one per bottleneck position, and each token is a 256-number vector describing an 8×8-pixel region of the original image. A learnable <b>positional embedding</b> is added so each token knows where it sits.</li>
+<li><b>Self-attention:</b> each token looks at <i>every other token</i> and decides how much each one matters to it, then mixes in information from them. A token at the left edge of a cell can directly use information from the right edge, which a 3×3 convolution can only do after many layers.</li>
+<li><b>Queries, keys, values:</b> each token produces a <b>query</b> ("what am I looking for?"), a <b>key</b> ("what do I contain?") and a <b>value</b> ("what I will give if chosen"). Attention weight = similarity of my query with your key (softmax-normalised). The output is the weighted sum of values.</li>
+<li><b>Multi-head attention:</b> do this 4 times in parallel with different learned projections (<b>4 heads</b>, 64 dims each), so different heads can track different relationships (for example brightness similarity vs position).</li>
+<li><b>Transformer block</b> (pre-norm): LayerNorm → self-attention → add back (residual) → LayerNorm → feed-forward MLP (256→1024→256, GELU) → add back. <b>4 blocks</b>, followed by a final LayerNorm.</li>
+</ul>
+<div class="formula"><span class="lbl">Scaled dot-product attention (inside <code>nn.MultiheadAttention</code>)</span>Attention(Q, K, V) = softmax( Q Kᵀ / √d<sub>k</sub> ) V,  Q = XW<sub>Q</sub>, K = XW<sub>K</sub>, V = XW<sub>V</sub>,  d<sub>k</sub> = 256/4 = 64</div>
+<div class="callout ok"><b class="t">Self-attention, not cross-attention (verified)</b>
+<code>TransformerBlock.forward</code> calls <code>self.attn(normed, normed, normed)</code>: queries, keys and values all come from the <b>same</b> token sequence. That is <b>self-attention</b>. <b>Cross-attention</b> would take queries from one source (for example decoder features) and keys/values from another (for example DGI or encoder features); E4 does not do this anywhere. The decoder combines information by <b>concatenation + convolution + squeeze-and-excitation</b>, which is a CNN fusion, not attention fusion. An earlier report draft said "cross-attention"; the E4 audit corrected it.</div>
+
+<h4>Complete E4 architecture (verified from <code>src/transformer_fusion.py</code>)</h4>
+<div class="diagram"><svg viewBox="0 0 920 430" role="img" aria-label="E4 TransFusionNet architecture">
+<text x="460" y="20" text-anchor="middle" font-weight="700" font-size="15">E4 TransFusionNet: single forward pass DGI → Ô</text>
+<rect class="boxg" x="10" y="35" width="300" height="385" rx="10"/><text x="160" y="54" text-anchor="middle" font-size="12" font-weight="700">FROZEN E3a encoder (no gradients)</text>
+<rect class="box2" x="30" y="66" width="260" height="42" rx="8"/><text x="160" y="84" text-anchor="middle" font-size="12">input = concat(DGI, DGI) [2,64,64]</text><text x="160" y="100" text-anchor="middle" font-size="11" class="muted">timestep t = 0 (E3 was trained on [r_t, DGI])</text>
+<rect class="box" x="30" y="128" width="260" height="38" rx="8"/><text x="160" y="152" text-anchor="middle" font-size="12">enc1 → e1 [32, 64, 64]</text>
+<rect class="box" x="30" y="186" width="260" height="38" rx="8"/><text x="160" y="210" text-anchor="middle" font-size="12">down1 + enc2 → e2 [64, 32, 32]</text>
+<rect class="box" x="30" y="244" width="260" height="38" rx="8"/><text x="160" y="268" text-anchor="middle" font-size="12">down2 + enc3 → e3 [128, 16, 16]</text>
+<rect class="box" x="30" y="302" width="260" height="38" rx="8"/><text x="160" y="326" text-anchor="middle" font-size="12">down3 + mid → [256, 8, 8]</text>
+<text x="160" y="370" text-anchor="middle" font-size="11" class="muted">E3 decoder is NOT used.</text><text x="160" y="386" text-anchor="middle" font-size="11" class="muted">Whole E3 net = 2,999,393 params;</text><text x="160" y="402" text-anchor="middle" font-size="11" class="muted">used encoder part ≈ 1.66 M</text>
+<line class="ln" x1="160" y1="108" x2="160" y2="126" marker-end="url(#ah)"/><line class="ln" x1="160" y1="166" x2="160" y2="184" marker-end="url(#ah)"/><line class="ln" x1="160" y1="224" x2="160" y2="242" marker-end="url(#ah)"/><line class="ln" x1="160" y1="282" x2="160" y2="300" marker-end="url(#ah)"/>
+<rect class="box3" x="345" y="285" width="230" height="110" rx="10"/><text x="460" y="305" text-anchor="middle" font-size="12" font-weight="700">Bottleneck Transformer (trainable)</text><text x="460" y="323" text-anchor="middle" font-size="11">flatten → 64 tokens × 256 + pos. embed</text><text x="460" y="340" text-anchor="middle" font-size="11">4 × [LN → MH self-attn (4 heads) → +</text><text x="460" y="355" text-anchor="middle" font-size="11">LN → MLP 256→1024→256 GELU → +]</text><text x="460" y="372" text-anchor="middle" font-size="11">final LN → reshape [256, 8, 8]</text><text x="460" y="388" text-anchor="middle" font-size="10" class="muted">≈ 3.18 M params</text>
+<line class="ln" x1="290" y1="321" x2="343" y2="330" marker-end="url(#ah)"/>
+<rect class="box" x="620" y="245" width="280" height="60" rx="8"/><text x="760" y="265" text-anchor="middle" font-size="12">up3 ConvT 4×4 → [128,16,16]</text><text x="760" y="282" text-anchor="middle" font-size="11">FusionBlock3: cat(up, e3, DGI↓16) = 257 ch</text><text x="760" y="297" text-anchor="middle" font-size="10" class="muted">→ 2×(Conv3×3-GN-SiLU) → SE → 128</text>
+<rect class="box" x="620" y="160" width="280" height="60" rx="8"/><text x="760" y="180" text-anchor="middle" font-size="12">up2 ConvT → [64,32,32]</text><text x="760" y="197" text-anchor="middle" font-size="11">FusionBlock2: cat(up, e2, DGI↓32) = 129 ch</text><text x="760" y="212" text-anchor="middle" font-size="10" class="muted">→ convs → SE → 64</text>
+<rect class="box" x="620" y="75" width="280" height="60" rx="8"/><text x="760" y="95" text-anchor="middle" font-size="12">up1 ConvT → [32,64,64]</text><text x="760" y="112" text-anchor="middle" font-size="11">FusionBlock1: cat(up, e1, DGI) = 65 ch</text><text x="760" y="127" text-anchor="middle" font-size="10" class="muted">→ convs → SE → 32</text>
+<rect class="box2" x="660" y="30" width="200" height="34" rx="8"/><text x="760" y="52" text-anchor="middle" font-size="12">Conv3×3 → Ô [1,64,64] (linear)</text>
+<line class="ln" x1="575" y1="330" x2="700" y2="307" marker-end="url(#ah)"/><line class="ln" x1="760" y1="245" x2="760" y2="222" marker-end="url(#ah)"/><line class="ln" x1="760" y1="160" x2="760" y2="137" marker-end="url(#ah)"/><line class="ln" x1="760" y1="75" x2="760" y2="66" marker-end="url(#ah)"/>
+<path class="lns" d="M290 263 H450 V275 H618"/><path class="lns" d="M290 205 H470 V190 H618"/><path class="lns" d="M290 147 H490 V105 H618"/>
+<text x="470" y="140" text-anchor="middle" font-size="11" class="muted">encoder skips (concat)</text>
+<text x="470" y="232" text-anchor="middle" font-size="11" class="muted">+ DGI resized to each scale</text>
+<text x="760" y="425" text-anchor="middle" font-size="11" class="muted">trainable decoder ≈ 1.29 M · total trainable 4,460,097</text>
+</svg></div>
+<ul>
+<li><b>Encoder:</b> the frozen E3a encoder for the <i>same</i> N (one per shot count). It runs under <code>torch.no_grad()</code> and stays in eval mode (the <code>train()</code> override enforces this). It outputs features at 4 scales.</li>
+<li><b>Transformer:</b> processes the 64 bottleneck tokens with global self-attention.</li>
+<li><b>Decoder:</b> three upsampling stages (ConvTranspose 4×4, stride 2). At each stage a <b>FusionBlock</b> concatenates (a) the upsampled decoder features, (b) the encoder skip features at that scale and (c) the DGI image resized to that scale. Then two Conv3×3-GroupNorm-SiLU layers and <b>squeeze-and-excitation</b>.</li>
+<li><b>Squeeze-and-excitation (SE) channel attention:</b> average each channel over all pixels ("squeeze": one number per channel). A tiny MLP (C → max(C/4, 16) → C, ReLU, sigmoid) turns these into weights between 0 and 1 ("excitation"), and each channel is multiplied by its weight. In plain words, the block learns <i>which feature channels are useful right now</i> and turns the others down. It weights channels, not spatial positions, and is not self- or cross-attention between tokens.</li>
+<li><b>Output:</b> Conv3×3 → 1 channel, linear, clipped to [0,1] at inference.</li>
+<li><b>Parameters:</b> 4,460,097 trainable + 2,999,393 frozen (whole E3 net registered) = 7,459,490 total (<code>E4_TRANSFORMER_FUSION.md</code>).</li>
+</ul>
+
+<h4>E4a vs E4b</h4>
+<div class="tw"><table>
+<tr><th></th><th>E4a</th><th>E4b</th></tr>
+<tr><td>Loss</td><td>MSE(Ô, O)</td><td>MSE(Ô, O) + 0.1·(1 − SSIM(clip(Ô), O))</td></tr>
+<tr><td>Config</td><td><code>configs/e4a_mse.yaml</code></td><td><code>configs/e4b_mse_ssim.yaml</code></td></tr>
+<tr><td>Everything else</td><td colspan="2">identical: AdamW 1e-4, batch 16, max 100 epochs, patience 15, grad-clip 1.0, seed 0, frozen E3a encoder per N</td></tr>
+<tr><td>Best epochs (N=500/1k/2k/5k)</td><td>76 / 44 / 46 / 34</td><td>71 / 44 / 32 / 35</td></tr>
+<tr><td>Val PSNR</td><td>21.10 / 22.63 / 24.27 / 26.45</td><td>21.03 / 22.51 / 24.16 / 26.29</td></tr>
+<tr><td>Val SSIM</td><td>0.573 / 0.662 / 0.735 / 0.816</td><td>0.595 / 0.678 / 0.748 / 0.824</td></tr>
+</table></div>
+<p>The difference is exactly the E2 story again: the SSIM term trades a little PSNR (−0.07 to −0.16 dB on val) for higher SSIM (+0.008 to +0.022). <b>E4a is the PSNR model; E4b is the SSIM model; neither is best at everything.</b></p>
+
+<h4>The input-channel mismatch: why we cannot claim "pretrained features" caused the gain</h4>
+<div class="callout warn"><b class="t">Honest limitation (verified in code and in <code>E4_AUDIT_REPORT.md</code>)</b>
+E3a was trained with input <b>[r_t, DGI]</b>: channel 0 was a noisy <i>residual</i> (mean ≈ −0.01, values in about [−1, 1]) at a random timestep t. E4 feeds the frozen encoder <b>[DGI, DGI] at t = 0</b>, so channel 0 now holds a DGI image (mean ≈ 0.49, values in [0, 1]). That is a different distribution from anything the encoder was trained on. It was chosen because it gave the highest feature variance among six candidates, not because it was the "correct" input.<br><br>
+The audit measured cosine similarity between features of the two input types: <b>0.81</b> at the first level (e1) but only <b>0.38</b> at the bottleneck. So the deeper features, exactly where the transformer works, are far out of distribution. The encoder is probably acting more like a <b>fixed random-ish nonlinear feature transform</b> than a meaningful pretrained extractor.<br><br>
+Also, E4 differs from E1 in several ways at once: more trainable capacity (4.46 M vs 1.93 M), AdamW + gradient clipping, a longer schedule (100 epochs, patience 15 vs 80/10), GroupNorm/SiLU, DGI injected at every scale, and the transformer. <b>No controlled ablation was run</b> (for example a randomly initialised frozen encoder, or a U-Net with matched capacity and training recipe). So we can say "E4 is slightly better than E1", but <b>not</b> "the gain comes from diffusion-pretrained features" or "the gain comes from the transformer".</div>
+
+<h4>Side-by-side architecture comparison</h4>
+<div class="tw"><table>
+<tr><th></th><th>E1 U-Net</th><th>E2a</th><th>E3a diffusion</th><th>E4a / E4b TransFusionNet</th></tr>
+<tr><td>Input</td><td>DGI [1,64,64]</td><td>DGI</td><td>[r_t, DGI] + t</td><td>DGI (encoder sees [DGI, DGI], t=0)</td></tr>
+<tr><td>Output</td><td>Ô directly</td><td>Ô</td><td>ε̂ → r̂₀ via 100 DDIM steps → DGI + r̂₀</td><td>Ô directly</td></tr>
+<tr><td>Passes per image</td><td>1</td><td>1</td><td>100</td><td>1</td></tr>
+<tr><td>Blocks</td><td>Conv-ReLU, MaxPool, ConvT2×2</td><td>same as E1</td><td>ResBlock+GN+SiLU, time embed, strided conv</td><td>frozen E3 encoder + 4-layer transformer + FusionBlocks (concat + SE)</td></tr>
+<tr><td>Attention</td><td>none</td><td>none</td><td>none</td><td>self-attention (bottleneck) + SE channel attention</td></tr>
+<tr><td>Trainable params</td><td>1,925,025</td><td>1,925,025</td><td>2,999,393</td><td>4,460,097</td></tr>
+<tr><td>Loss</td><td>MSE</td><td>MSE + 0.1·SSIM</td><td>L1 on ε</td><td>MSE (a) / MSE + 0.1·SSIM (b)</td></tr>
+<tr><td>Optimizer / schedule</td><td>Adam, 80 ep, pat. 10</td><td>Adam, 80 / 10</td><td>AdamW, 100 / 15, clip 1</td><td>AdamW, 100 / 15, clip 1</td></tr>
+<tr><td>Latency (ms/img, CUDA)</td><td>1.05</td><td>not measured (same net as E1)</td><td>275.26</td><td>4.46</td></tr>
+</table></div>
+<figure><img src="guide_assets/final_test_N1000_4499.png" alt="tissue comparison N1000">
+<figcaption><b>Figure 5.1 · All models on one tissue test image, N = 1,000</b> (<code>final_test_evaluation/figures/test_N1000_4499.png</code>). Left to right: DGI input, E1, E2a, E3a, E4a, E4b, ground truth. E1/E2a/E4a/E4b look very similar. E3a is noticeably blotchier, with generated texture that does not match the truth.</figcaption></figure>
+</div></details>
+
+<details open id="s5-lessons"><summary>5.5 What we learned from all experiments</summary><div class="body">
+<ol>
+<li><b>Learning beats correlation by a huge margin:</b> about +11 dB PSNR over DGI at the same N. A U-Net at 1,000 shots is at least as good as DGI at 10,000.</li>
+<li><b>The baseline is hard to beat.</b> Most of the achievable improvement is already captured by a plain U-Net with MSE.</li>
+<li><b>Losses move along a trade-off.</b> SSIM terms raise SSIM and cost PSNR (E2, E4b). Edge loss alone did little.</li>
+<li><b>Generative diffusion is the wrong tool here.</b> For a near-deterministic 64×64 inverse problem judged by pixel metrics, it was 2–3 dB worse and about 260× slower than E1.</li>
+<li><b>A single-pass transformer-fusion decoder gave a small, statistically significant gain</b> (E4a +0.05 to +0.15 dB PSNR on test; E4b +0.010 to +0.033 SSIM). Its cause is not isolated (capacity, recipe, transformer, encoder).</li>
+<li><b>Speed matters:</b> E4 is about 62× faster than diffusion but about 4× slower than E1, which is the price of the small quality gain.</li>
+<li><b>Honest evaluation changes conclusions:</b> paired bootstrap, frozen checkpoints and a held-out test set kept us from over-claiming. For example, E4b is <i>worse</i> than E1 in PSNR at N = 5,000.</li>
+</ol>
+</div></details>
+</section>
+
+<!-- ================= SECTION 6 ================= -->
+<section class="main-sec" id="s6">
+<h2><span class="secnum">6</span>Results and Comparison</h2>
+<p>All numbers in 6.2–6.5 come from the <b>final held-out test evaluation</b> (<code>02_DiffTransFuse/reports/final_test_evaluation/</code>): 2,000 test images × 3 new pattern seeds (3040–3042) = <b>6,000 pairs per shot count</b>. The checkpoints were selected on validation only, and their SHA-256 hashes were recorded before evaluation.</p>
+
+<details open id="s6-metrics"><summary>6.1 The metrics, explained</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Metric</th><th>Full form</th><th>Formula (as implemented, data range = 1)</th><th>Meaning</th><th>Good =</th></tr>
+<tr><td><b>MSE</b></td><td>Mean Squared Error</td><td>(1/n) Σ (Ô − O)²</td><td>average squared pixel error</td><td>low (0 = perfect)</td></tr>
+<tr><td><b>PSNR</b></td><td>Peak Signal-to-Noise Ratio</td><td>10 · log₁₀(1 / MSE) dB</td><td>MSE on a log scale; +3 dB ≈ half the MSE, +10 dB = one tenth</td><td>high</td></tr>
+<tr><td><b>SSIM</b></td><td>Structural Similarity Index</td><td>mean over local windows of [(2μₓμᵧ+C₁)(2σₓᵧ+C₂)] / [(μₓ²+μᵧ²+C₁)(σₓ²+σᵧ²+C₂)]</td><td>do local brightness, contrast and structure match? Closer to perception than MSE</td><td>high (1 = identical)</td></tr>
+<tr><td><b>Pearson r</b></td><td>Pearson correlation coefficient</td><td>cov(Ô, O) / (σ_Ô σ_O) over pixels</td><td>does the pattern of bright and dark match, ignoring overall offset and scale?</td><td>high (1 = perfect)</td></tr>
+<tr><td><b>edge-r</b></td><td>edge correlation (project-defined)</td><td>Pearson r between Sobel edge-magnitude maps</td><td>are edges in the right places?</td><td>high</td></tr>
+</table></div>
+<p>Implementation: <code>02_DiffTransFuse/src/metrics.py</code> uses scikit-image's <code>peak_signal_noise_ratio</code>, <code>structural_similarity</code> (default 7×7 window) and <code>mean_squared_error</code> in float64 on outputs clipped to [0,1]. Metrics are computed per image and then averaged. Note that the mean of per-image PSNR is not the same as the PSNR of the mean MSE.</p>
+<p><b>Why several metrics?</b> PSNR rewards low average error, even if the image is blurry. SSIM rewards correct local structure. Using both reveals the blur-versus-detail trade-off that E2 and E4b show.</p>
+</div></details>
+
+<details open id="s6-tables"><summary>6.2 Shot-wise and model-wise comparison (final test)</summary><div class="body">
+<h4>PSNR (dB) — higher is better</h4>
+<div class="tw"><table id="tblPSNR"></table></div>
+<div class="chart"><div id="chPSNR"></div><div class="legend" id="lgPSNR"></div></div>
+<h4>SSIM — higher is better</h4>
+<div class="tw"><table id="tblSSIM"></table></div>
+<div class="chart"><div id="chSSIM"></div><div class="legend" id="lgSSIM"></div></div>
+<h4>MSE, Pearson r and edge-r</h4>
+<div class="tw"><table id="tblOther"></table></div>
+<p style="font-size:13.5px">The learned-model lines overlap because their differences are tiny; see the paired-difference chart in 6.3 for a zoomed comparison. Bold = best in that row among learned models. Source: <code>test_summary.csv</code> (values rounded from 4 decimals).</p>
+<div class="say">"Every learned model is around 11 dB above DGI. Among the learned models the differences are tiny, a fraction of a dB, except diffusion, which is about 2.5 dB behind."</div>
+</div></details>
+
+<details open id="s6-e1e4"><summary>6.3 The E4a vs E1 comparison (corrected) and what "significant" means</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Shots</th><th class="n">E1 PSNR</th><th class="n">E4a PSNR</th><th class="n">E4a − E1 (paired mean)</th><th class="n">95% paired CI</th><th>Significant?</th></tr>
+<tr><td>500</td><td class="n">21.21</td><td class="n"><b>21.35</b></td><td class="n">+0.142</td><td class="n">[+0.130, +0.155]</td><td>Yes</td></tr>
+<tr><td>1,000</td><td class="n">22.80</td><td class="n"><b>22.85</b></td><td class="n">+0.049</td><td class="n">[+0.029, +0.068]</td><td>Yes</td></tr>
+<tr><td>2,000</td><td class="n">24.45</td><td class="n"><b>24.60</b></td><td class="n">+0.146</td><td class="n">[+0.135, +0.158]</td><td>Yes</td></tr>
+<tr><td>5,000</td><td class="n">26.65</td><td class="n"><b>26.78</b></td><td class="n">+0.128</td><td class="n">[+0.120, +0.136]</td><td>Yes</td></tr>
+</table></div>
+<div class="callout bad"><b class="t">Correction to the brief</b>The brief's table put E1 = 21.35/22.85/24.60/26.78 and E4a = 21.21/22.80/24.45/26.65 and said "E4a does not outperform E1". The result files say the opposite. <b>E4a is higher than E1 at every shot count</b>, and the paired bootstrap confirms the difference is not due to chance. Use the numbers in this table in the presentation.</div>
+<p><b>Statistical significance vs practical improvement.</b> "Significant" here means: if we resample the test images many times, the E4a − E1 difference stays above zero 95% of the time. With 6,000 paired samples, even tiny differences become significant. <b>Practical</b> size is another question. +0.05 to +0.15 dB means MSE is lower by only about 1–3.5%, which is not visible by eye in the gallery. A fair summary: <i>"E4a is consistently but only marginally better than E1 in PSNR, at about 4× the inference cost and 2.3× the trainable parameters."</i></p>
+<p><b>Paired bootstrap, simply:</b> for each test image we compute E4a's score minus E1's score on the <i>same</i> image and seeds. We resample the 2,000 images with replacement 2,000 times, keeping each image's 3 seeds together, and take the 2.5th and 97.5th percentiles of the mean difference. Pairing removes the large image-to-image variation (some images are just harder), which is why the CIs are so narrow.</p>
+<div class="chart"><div id="chDelta"></div><div class="legend" id="lgDelta"></div></div>
+<p style="font-size:13.5px">Source: <code>paired_bootstrap.csv</code>. Bars = mean paired difference vs E1; whiskers = 95% CI. Only E4a and E4b were compared against E1 with paired CIs; E2a and E3a were not.</p>
+</div></details>
+
+<details open><summary>6.4 E4b and SSIM, separately</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Shots</th><th class="n">E4b − E1 SSIM [95% CI]</th><th class="n">E4a − E1 SSIM [95% CI]</th><th class="n">E4b − E1 PSNR [95% CI]</th></tr>
+<tr><td>500</td><td class="n">+0.033 [+0.032, +0.034]</td><td class="n">+0.013 [+0.013, +0.014]</td><td class="n">+0.098 [+0.081, +0.114]</td></tr>
+<tr><td>1,000</td><td class="n">+0.024 [+0.023, +0.025]</td><td class="n">+0.009 [+0.008, +0.010]</td><td class="n">−0.009 [−0.023, +0.007] <i>not significant</i></td></tr>
+<tr><td>2,000</td><td class="n">+0.018 [+0.017, +0.019]</td><td class="n">+0.007 [+0.006, +0.007]</td><td class="n">+0.044 [+0.029, +0.058]</td></tr>
+<tr><td>5,000</td><td class="n">+0.010 [+0.010, +0.010]</td><td class="n">+0.003 [+0.002, +0.003]</td><td class="n lo">−0.060 [−0.079, −0.042] <i>E1 significantly better</i></td></tr>
+</table></div>
+<p>E4b has the highest SSIM at every N (0.612 / 0.692 / 0.759 / 0.830), but it is <b>not</b> the best model overall. Its PSNR is below E4a everywhere, statistically tied with E1 at N = 1,000, and significantly <i>below</i> E1 at N = 5,000. The SSIM advantage shrinks as N grows (+0.033 → +0.010), because with more shots the input already contains more structure.</p>
+<p>Note: E2a (also MSE + 0.1·SSIM) has SSIM 0.605 / 0.686 / 0.755 / 0.826, so it is second-best in SSIM, while its PSNR is the lowest of the learned non-diffusion models.</p>
+</div></details>
+
+<details open><summary>6.5 Inference speed and the quality–cost trade-off</summary><div class="body">
+<div class="chart"><div id="chLat"></div></div>
+<div class="tw"><table>
+<tr><th>Method</th><th class="n">Mean (ms/img)</th><th class="n">Std</th><th class="n">vs E3a</th><th class="n">vs E1</th></tr>
+<tr><td>E1 U-Net</td><td class="n">1.05</td><td class="n">0.01</td><td class="n">262× faster</td><td class="n">1×</td></tr>
+<tr><td>E3a (DDIM 100 steps)</td><td class="n">275.26</td><td class="n">0.46</td><td class="n">1×</td><td class="n">262× slower</td></tr>
+<tr><td>E4a / E4b (single pass)</td><td class="n">4.46</td><td class="n">0.01</td><td class="n"><b>61.7× faster</b></td><td class="n">4.2× slower</td></tr>
+</table></div>
+<p><b>Benchmark conditions</b> (<code>evaluate_final_test.py: benchmark_latency</code>, <code>latency_benchmark.csv</code>): CUDA GPU, batch size 1, N = 1,000 checkpoints, 5 warm-up passes and then 20 timed repetitions with <code>cuda.synchronize()</code>.</p>
+<p><b>Limitations of the benchmark:</b> the GPU model is not recorded. The input was random noise (<code>torch.randn</code>), not a real DGI image; that does not change compute time for these networks. Only batch size 1 was timed in the final run. Data loading and DGI computation are excluded. E2a was not timed, but it is the same network as E1. An earlier validation-phase benchmark gave 301.9 vs 4.8 ms (62.3×) and 56.7× at batch 16 (<code>E4_AUDIT_REPORT.md</code>), so the ~60× conclusion is stable.</p>
+<p><b>Why E4 is faster than E3:</b> E3 must run its U-Net 100 times in sequence (one per DDIM step). E4 runs the encoder, transformer and decoder once. <b>Why E4 is slower than E1:</b> it runs a larger encoder (ResBlocks, GroupNorm), 4 transformer layers and a heavier decoder; ~7.5 M parameters in the forward path vs 1.9 M.</p>
+<div class="callout"><b class="t">Trade-off summary</b>E1: excellent quality, fastest, simplest. E4a: +0.05 to +0.15 dB, about 4× slower. E4b: best SSIM, PSNR mixed. E3a: worst learned model and slowest. For a real instrument, E1 or E4a are both reasonable; E3 is not.</div>
+</div></details>
+
+<details open id="s6-gallery"><summary>6.6 Visual reconstruction gallery and error maps</summary><div class="body">
+<p>Each strip (from the final test evaluation) shows, left to right: <b>DGI input · E1 · E2a · E3a · E4a · E4b · ground truth</b>. The image ID and N are in the title. All panels use the same grey window [0,1].</p>
+<figure><img src="guide_assets/final_test_N500_0000.png" alt="N500 blood"><figcaption><b>N = 500, blood (blood_test_002765).</b> The DGI is nearly unrecognisable, yet every single-pass model recovers the dark central cell and its neighbours. The granular texture inside the cell is smoothed away. E3a invents a speckled interior and a ragged edge.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N500_4499.png" alt="N500 tissue"><figcaption><b>N = 500, tissue (path_test_006597).</b> The hardest case: the models produce smooth, plausible tissue shading but lose most fine fibres.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N1000_0000.png" alt="N1000 blood"><figcaption><b>N = 1,000, blood (blood_test_002765).</b> E1, E2a, E4a and E4b are visually almost identical. E3a shows a blotchy interior.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N1000_1499.png" alt="N1000 blood 002103"><figcaption><b>N = 1,000, blood (blood_test_002103).</b> The ground truth has a brighter crescent inside the cell. E2a/E4b hint at it faintly, E1/E4a smooth it out, and E3a draws a strong but wrongly shaped texture: a good example of "plausible but not accurate".</figcaption></figure>
+<figure><img src="guide_assets/final_test_N1000_2999.png" alt="N1000 multicell"><figcaption><b>N = 1,000, multi-cell blood field (blood_test_003004).</b> All single-pass models separate the large cell and the three small dark cells; E3a distorts the small ones.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N1000_4499.png" alt="N1000 tissue"><figcaption><b>N = 1,000, tissue (path_test_006597).</b> Learned outputs capture the diagonal tissue orientation but not the fine dark fibres; E3a adds incorrect blotchy texture.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N2000_0000.png" alt="N2000 blood"><figcaption><b>N = 2,000, blood (blood_test_002765).</b> With more shots the DGI input starts to show the cell outline.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N5000_0000.png" alt="N5000 blood"><figcaption><b>N = 5,000, blood (blood_test_002765).</b> All learned outputs are close to the truth; model differences are below what the eye can see.</figcaption></figure>
+<figure><img src="guide_assets/final_test_N5000_4499.png" alt="N5000 tissue"><figcaption><b>N = 5,000, tissue (path_test_006597).</b> More tissue structure is recovered, but outputs remain smoother than the ground truth.</figcaption></figure>
+<div class="say">"In the pictures you cannot tell E1 and E4 apart; the difference is in the averages over 6,000 test cases. Diffusion is the one that visibly adds wrong texture."</div>
+
+<h4>Error maps |ground truth − reconstruction|</h4>
+<p><span class="tag illus">ILLUSTRATIVE</span> The repository contains <b>no saved error maps</b> and no prediction arrays. The maps below were made for this guide by reading the 8-bit panels of the saved test figures, sampling each back to 64×64, and computing |GT − model| per pixel. Colour: black = 0 error, yellow ≥ 0.5. They are only for visual inspection. They are not used for any metric, and their pixel values carry PNG rounding error.</p>
+<div id="errMaps"></div>
+<p style="font-size:13px;color:var(--ink2)">Colour scale: <img src="guide_assets/err_colorbar.png" alt="colour bar" style="height:12px;width:200px;vertical-align:middle;image-rendering:pixelated"> 0 → 0.5+ absolute error. Errors concentrate at <b>cell edges</b> and in <b>fine interior texture</b>: over-smoothing in one picture. E3a shows larger, blotchier error inside cells.</p>
+</div></details>
+
+<details><summary>6.7 Validation → test consistency (is anything overfitted?)</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Method</th><th class="n">N=500 val→test</th><th class="n">1,000</th><th class="n">2,000</th><th class="n">5,000</th></tr>
+<tr><td>E1</td><td class="n">20.93 → 21.21</td><td class="n">22.52 → 22.80</td><td class="n">24.12 → 24.45</td><td class="n">26.31 → 26.65</td></tr>
+<tr><td>E4a</td><td class="n">21.10 → 21.35</td><td class="n">22.63 → 22.85</td><td class="n">24.27 → 24.60</td><td class="n">26.45 → 26.78</td></tr>
+</table></div>
+<p>Test PSNR is 0.2–0.35 dB higher than validation for <b>all</b> methods, including frozen E1 and plain DGI (DGI-500: 9.71 val vs 9.99 test). A uniform shift that also affects DGI, which has no training at all, points to the test images being slightly easier, not to leakage or overfitting. The E4a − E1 gap is similar on val (+0.11 to +0.16) and test (+0.05 to +0.15).</p>
+</div></details>
+</section>
+
+<!-- ================= SECTION 7 ================= -->
+<section class="main-sec" id="s7">
+<h2><span class="secnum">7</span>Code and Project Execution</h2>
+
+<div class="callout warn"><b class="t">Read before running anything</b>
+<ul style="margin:4px 0 0 0">
+<li>This copy of the repository contains <b>no checkpoints (.pt), no data arrays (.npz/.npy) and no raw MedMNIST files</b>. Nothing can be re-run end-to-end from this folder alone; the commands below were checked by <b>reading the code</b> (script names, argument parsers, paths), not by executing them.</li>
+<li>Stage-2 scripts hard-code server paths, for example <code>/home/ss_students/Downloads/MTP_Ghost_Imaging/01_UNet_Baseline</code> in <code>train_e2/e3/e4.py</code>, <code>evaluate_e3/e4.py</code> and <code>evaluate_final_test.py</code>. Edit these constants (or recreate the path) before running elsewhere. Only <code>evaluate_e2.py</code> accepts <code>--frozen-root</code>.</li>
+<li>Stage-1 scripts compute <code>ROOT = Path(__file__).parent</code>. In this copy they sit in <code>scripts/&lt;group&gt;/</code>, but the MD5 manifests list them at the project root, so they expect to be run from the original flat layout (script next to <code>src/</code>, <code>data/</code>, <code>outputs/</code>).</li>
+<li>The README's Stage-2 commands <code>train_e3.py --shots 1000</code> and <code>train_e4.py --shots 1000 --loss mse</code> <b>do not match the code</b>. The real arguments are <code>--config</code> and <code>--shot-count</code>, and the loss is chosen by the config file.</li>
+</ul></div>
+
+<details open id="s7-tree"><summary>7.1 Repository structure: what each part does</summary><div class="body">
+<pre>MTP_Ghost_Imaging/
+├── README.md                       project summary, results tables
+├── docs/images/                    figures used by README (copied into guide_assets/)
+├── 01_UNet_Baseline/               ── STAGE 1 (FROZEN) ──
+│   ├── src/ghost_imaging.py        load_object, generate_patterns, pattern_batches, bucket_measurements
+│   ├── src/reconstruction.py       cgi_reconstruct, dgi_reconstruct, calibrated normalisation, StreamingDGI
+│   ├── src/unet_gi.py              UNetGI (E1 architecture)
+│   ├── src/color_space.py          sRGB ↔ linear conversion
+│   ├── src/metrics.py, gi_unet_data.py, dataset_audit_full.py, build_v2_dataset.py, ...
+│   ├── scripts/onion_ghost_imaging/   onion phases 1–4 (final_*.py, orig_*.py, run_*.py)
+│   ├── scripts/microscopy_extension/  ext_build_dataset → ext_write_protocol → ext_build_pool → ext_train → ext_evaluate
+│   ├── scripts/poisson_noise/         ext_poisson_* (bucket-noise experiments)
+│   ├── outputs/                    frozen results: extension_medmnist_microscopy/, ..._poisson/, phase*/
+│   ├── audit/                      scientific audit, reproducibility manifests
+│   ├── EXPERIMENTS.md, REPRODUCIBILITY.md, ATTRIBUTION.md, requirements.txt
+├── 02_DiffTransFuse/               ── STAGE 2 (ACTIVE ADVANCED EXPERIMENTS) ──
+│   ├── src/dataset.py              GIDataset: reads frozen pool_train.npy / selection_val.npz (read-only)
+│   ├── src/unet_gi.py              copy of UNetGI (E1/E2)
+│   ├── src/losses_v2.py            ssim_loss, edge_loss, combined_loss, (meas_loss – defined, not used)
+│   ├── src/diffusion.py            GaussianDiffusion: schedule, q_sample, DDIM
+│   ├── src/unet_diffusion.py       DiffusionUNet (E3)
+│   ├── src/transformer_fusion.py   TransFusionNet, TransformerBlock, FusionBlock, ChannelAttention (E4)
+│   ├── src/metrics.py              PSNR/SSIM/MSE/r/edge_r, bootstrap_ci
+│   ├── configs/*.yaml              e2a/e2b/e2c, e3a/e3b, e4a/e4b hyper-parameters
+│   ├── train_e2.py, train_e3.py, train_e4.py           training
+│   ├── evaluate_e2.py, evaluate_e3.py, evaluate_e4.py  validation evaluation with bootstrap CIs
+│   ├── evaluate_final_test.py      single held-out test run for DGI, E1, E2a, E3a, E4a, E4b
+│   ├── results/*_eval_N*/summary.json    validation results (24 folders)
+│   ├── reports/                    E3/E4 design + audit reports, final_test_evaluation/
+│   └── tests/                      57 unit tests (20 diffusion, 17 diffusion U-Net, 20 transformer fusion)
+└── 03_Final_MTP_Report/            ── FINAL REPORT FILES ──
+    ├── MTP_Complete_Presentation_and_Viva_Guide.html / .pdf   (this guide)
+    ├── PROJECT_FACT_CHECK.md, guide_assets/   (new)
+    └── Ghost_Imaging_Complete_Project_Guide.html, assets/, images/   (earlier guide, untouched)</pre>
+<div class="tw"><table>
+<tr><th>Script</th><th>Input</th><th>Output</th><th>Used by</th></tr>
+<tr><td><code>ext_build_dataset.py</code></td><td>raw bloodmnist_64.npz, pathmnist_64.npz</td><td><code>data/extension_medmnist/processed/objects_64.npz</code> (image_id, object, split, subset), dataset report</td><td>all later steps</td></tr>
+<tr><td><code>ext_write_protocol.py</code></td><td>—</td><td><code>protocol.json</code> (pre-registered design; pool build refuses to run without it)</td><td>ext_build_pool</td></tr>
+<tr><td><code>ext_build_pool.py</code></td><td>objects (train, val only)</td><td><code>pool/pool_train.npy</code> (7000,32,5,64,64), <code>selection_val.npz</code></td><td>ext_train, GIDataset</td></tr>
+<tr><td><code>ext_train.py --target clean --shots N</code></td><td>pool + selection set</td><td><code>models/target_clean/model_N/checkpoints/best.pt</code>, history, report</td><td>ext_evaluate, evaluate_final_test (as E1)</td></tr>
+<tr><td><code>ext_evaluate.py</code></td><td>frozen checkpoints, test objects</td><td><code>results/target_clean/{val,test}/</code> metrics, comparisons, figures</td><td>Stage-1 results</td></tr>
+<tr><td><code>train_e2/e3/e4.py</code></td><td>config + frozen pool</td><td><code>checkpoints/&lt;exp&gt;_N&lt;N&gt;/{best,last}.pt</code>, <code>summary.json</code>, <code>logs/&lt;run&gt;.csv</code></td><td>evaluate_e*, evaluate_final_test</td></tr>
+<tr><td><code>evaluate_e2/e3/e4.py</code></td><td>checkpoints + selection_val</td><td><code>results/&lt;exp&gt;_eval_N&lt;N&gt;/summary.json</code>, figures</td><td>reports</td></tr>
+<tr><td><code>evaluate_final_test.py</code></td><td>all 20 checkpoints + test objects</td><td>test_summary.csv, paired_bootstrap.csv, latency_benchmark.csv, checkpoint_hashes.txt, figures/</td><td>Section 6</td></tr>
+</table></div>
+</div></details>
+
+<details open id="s7-commands"><summary>7.2 Commands (checked against the argument parsers)</summary><div class="body">
+<h4>1–2 · Environment and dependencies</h4>
+<div class="copywrap"><pre><code># Stage-1 record: Python 3.13.7, CPU torch 2.8.0 (01_UNet_Baseline/requirements.txt)
+python -m venv .venv && source .venv/bin/activate
+pip install -r 01_UNet_Baseline/requirements.txt   # numpy 2.2.6, torch 2.8.0, scipy, scikit-image, pandas, matplotlib, pillow
+pip install pyyaml pytest                          # needed by Stage 2 (yaml configs, tests); not listed in requirements.txt
+# Stage-2 training/evaluation used CUDA. Install a CUDA build of torch for GPU runs.</code></pre></div>
+<p>Linux freeze files also exist: <code>01_UNet_Baseline/08_Environment_and_Dependencies/requirements-linux-{freeze,minimal}.txt</code>.</p>
+<h4>3–6 · Dataset, patterns, measurements, DGI (Stage 1, original flat layout)</h4>
+<div class="copywrap"><pre><code># needs data/extension_medmnist/raw/{bloodmnist_64,pathmnist_64}.npz from Zenodo 10.5281/zenodo.10519652
+python ext_build_dataset.py            # preprocessing + de-duplication → objects_64.npz
+python ext_write_protocol.py           # pre-registered protocol.json
+python ext_build_pool.py --workers 30  # patterns → buckets → StreamingDGI at N=500..10000 → pool_train.npy, selection_val.npz</code></pre></div>
+<p>Patterns, bucket simulation and DGI are not separate scripts: <code>ext_build_pool.py</code> calls <code>final_build_pool.dgi_readouts</code>, which uses <code>pattern_batches</code> and <code>StreamingDGI</code>.</p>
+<h4>7 · Baseline training (E1)</h4>
+<div class="copywrap"><pre><code>python ext_train.py --target clean --shots 1000     # repeat for 500, 2000, 5000
+python ext_train.py --target dgi10k --shots 1000    # alternative design (DGI-10k target)
+python ext_evaluate.py                              # Stage-1 val/test evaluation (frozen; do not re-run into outputs/)
+# Poisson-noise variant:
+python ext_poisson_train.py --level p10 --shots 1000   # levels: p05, p10, p30 (5/10/30% noise)</code></pre></div>
+<h4>8 · Advanced experiments (Stage 2, run inside 02_DiffTransFuse/)</h4>
+<div class="copywrap"><pre><code>cd 02_DiffTransFuse
+python -m pytest tests/ -q                                            # 57 unit tests
+python train_e2.py --config configs/e2a_mse_ssim.yaml --shot-count 1000   # also e2b_mse_edge.yaml, e2c_mse_ssim_edge.yaml
+python train_e3.py --config configs/e3a_eps_only.yaml --shot-count 1000   # also e3b_eps_ssim.yaml
+python train_e4.py --config configs/e4a_mse.yaml      --shot-count 1000   # needs checkpoints/e3a_eps_only_N1000/best.pt
+python train_e4.py --config configs/e4b_mse_ssim.yaml --shot-count 1000
+# optional flags (all three): --epochs --lr --batch-size --seed --device --no-manifest-check</code></pre></div>
+<h4>9 · Evaluation</h4>
+<div class="copywrap"><pre><code>python evaluate_e2.py --shot-count 1000 --e2-config configs/e2a_mse_ssim.yaml --frozen-root /path/to/01_UNet_Baseline
+python evaluate_e3.py --e3-config configs/e3a_eps_only.yaml --shot-count 1000 [--ddim-steps 100]
+python evaluate_e4.py --e4-config configs/e4a_mse.yaml --shot-count 1000
+python evaluate_final_test.py     # no arguments; WRITES into reports/final_test_evaluation/ (see 7.4)</code></pre></div>
+<p style="font-size:13.5px"><code>evaluate_e2.py</code> accepts <code>--shot-count</code>, <code>--frozen-root</code>, <code>--e2-config</code>, <code>--device</code>, <code>--save-figures</code>. <code>evaluate_e3.py</code>/<code>evaluate_e4.py</code> require <code>--e3-config</code>/<code>--e4-config</code> and <code>--shot-count</code>.</p>
+<h4>10–11 · Graphs, result images and inference</h4>
+<p>Comparison strips are written by the evaluation scripts (<code>_save_figures</code> in <code>evaluate_final_test.py</code>; <code>--save-figures</code> in evaluate_e*). Stage-1 plots come from <code>ext_evaluate.py</code> and <code>thesis/figures/make_report_figs.py</code>. The repository has no dedicated inference CLI for E2–E4. Inference is the pattern below (from <code>evaluate_final_test.py</code>):</p>
+<div class="copywrap"><pre><code>import torch, yaml
+from src.unet_gi import UNetGI
+ck = torch.load("…/model_1000/checkpoints/best.pt", map_location="cpu", weights_only=False)
+model = UNetGI(base=32, depth=3); model.load_state_dict(ck["model"]); model.eval()
+with torch.no_grad():
+    recon = model(dgi_tensor)          # dgi_tensor: [B,1,64,64] calibrated DGI in [0,1]
+    recon = recon.clamp(0, 1)          # clip only for display / metrics
+# E4: build DiffusionUNet from configs/e3a_eps_only.yaml, load E3a weights, wrap in TransFusionNet(...),
+#     load e4 best.pt "model" state into it (see load_e4() in evaluate_final_test.py), then model(dgi_tensor).</code></pre></div>
+<p>Stage 1 has <code>scripts/onion_ghost_imaging/infer_example.py</code> for the onion models.</p>
+</div></details>
+
+<details open><summary>7.3 The most important functions in plain words</summary><div class="body">
+<div class="copywrap"><pre><code># 01_UNet_Baseline/src/ghost_imaging.py
+def generate_patterns(n_patterns, shape, seed, p_on=0.5):
+    rng = np.random.default_rng(seed)                      # seeded → reproducible
+    return (rng.random((n_patterns, *shape)) &lt; p_on).astype(np.uint8)   # each pixel on with prob 0.5
+
+def bucket_measurements(patterns, obj):
+    n = patterns.shape[0]
+    return patterns.reshape(n, -1).astype(np.float64) @ obj.reshape(-1)  # B_i = Σ P_i·O</code></pre></div>
+<div class="copywrap"><pre><code># StreamingDGI.estimate (01_UNet_Baseline/src/reconstruction.py; same in evaluate_final_test.py)
+k      = mean_b / mean_r                                    # ⟨B⟩/⟨R⟩
+cov_bp = sum_bp / n - mean_b[:, None] * mean_p[None, :]     # ⟨B P(x)⟩ − ⟨B⟩⟨P(x)⟩
+cov_rp = sum_rp / n - mean_r * mean_p                       # ⟨R P(x)⟩ − ⟨R⟩⟨P(x)⟩
+dgi    = cov_bp - k[:, None] * cov_rp[None, :]              # differential correlation
+return dgi / pvar + k[:, None], k                           # calibrate: /σ² + k, then caller clips to [0,1]</code></pre></div>
+<div class="copywrap"><pre><code># 02_DiffTransFuse/src/transformer_fusion.py — the heart of E4
+x_input = torch.cat([dgi, dgi], dim=1)            # frozen encoder gets [DGI, DGI]
+t_zero  = torch.zeros(B, dtype=torch.long)        # at timestep 0
+...
+tokens = mid.flatten(2).transpose(1, 2)           # [B,256,8,8] → [B,64,256]: 64 tokens
+tokens = tokens + self.pos_embed                  # where each token is
+for layer in self.transformer_layers:
+    tokens = layer(tokens)                        # self.attn(normed, normed, normed)  → SELF-attention
+h = self.fuse3(self.up3(h), e3, dgi_16)           # concat(up, skip, DGI) → conv → SE</code></pre></div>
+</div></details>
+
+<details open id="s7-loop"><summary>7.4 How the training loop works (train_e4.py; E2/E3 are the same shape)</summary><div class="body">
+<div class="copywrap"><pre><code>for epoch in range(1, max_epochs + 1):
+    model.train(); model.encoder.eval()                    # frozen encoder stays in eval
+    for dgi, target in train_loader:                       # 1. DATA LOADING: batches of 16 (random k per image)
+        o_pred = model(dgi)                                # 2. FORWARD PASS
+        loss = mse_loss(o_pred, target)                    # 3. LOSS (E4b: + 0.1 * ssim_loss(o_pred.clamp(0,1), target))
+        optimiser.zero_grad(); loss.backward()             # 4. BACKPROPAGATION: gradients for trainable params
+        clip_grad_norm_(model.trainable_parameters(), 1.0)
+        optimiser.step()                                   # 5. OPTIMIZER: AdamW update
+    val = validate(model, val_loader)                      # 6. VALIDATION: @torch.no_grad, 3,000 pairs, PSNR/SSIM/…
+    save_checkpoint("last.pt")
+    if val["loss"] &lt; best - 1e-6: save_checkpoint("best.pt"); patience = 0   # 7. CHECKPOINT SAVING
+    elif ++patience &gt;= 15: break                                            # early stopping</code></pre></div>
+<ul>
+<li><b>Data loading:</b> <code>GIDataset</code> serves (DGI, target) pairs. In training, each image picks one of its 32 pre-computed DGI realisations at random, which gives augmentation for free.</li>
+<li><b>Forward pass:</b> run the network on the batch to get predictions.</li>
+<li><b>Loss:</b> one number measuring how wrong the predictions are.</li>
+<li><b>Backpropagation:</b> PyTorch computes the gradient of the loss with respect to every trainable weight (the chain rule, applied automatically).</li>
+<li><b>Optimizer:</b> Adam/AdamW moves each weight a small step against its gradient, with per-weight adaptive step sizes (AdamW also applies weight decay).</li>
+<li><b>Validation:</b> no gradients; this only measures and selects. The test set is never touched.</li>
+<li><b>Checkpointing:</b> <code>best.pt</code> holds the lowest validation loss; that is the file every later evaluation loads.</li>
+<li><b>Safety:</b> before training, the scripts run <code>md5sum --check</code> on the three frozen manifests and abort if any frozen file changed (skip with <code>--no-manifest-check</code>).</li>
+</ul>
+</div></details>
+
+<details open><summary>7.5 Reproducing results without touching frozen data</summary><div class="body">
+<div class="tw"><table>
+<tr><th>Category</th><th>Location</th><th>Rule</th></tr>
+<tr><td><b>Frozen original experiments</b></td><td><code>01_UNet_Baseline/outputs/…</code> (manifests: <code>FREEZE_MANIFEST_extension.md5</code>, <code>FREEZE_MANIFEST_poisson.md5</code>; the onion manifest <code>FREEZE_MANIFEST_phase1_phase2.md5</code> is referenced but not present in this copy), E1 checkpoints</td><td>Read only. Verify with <code>md5sum -c</code> (macOS: <code>md5 -r</code>). Never re-run Stage-1 writers into these folders.</td></tr>
+<tr><td><b>Active advanced experiments</b></td><td><code>02_DiffTransFuse/</code> checkpoints, logs, results</td><td>Train into a new experiment name (copy a config and change <code>experiment.name</code>) so <code>checkpoints/&lt;name&gt;_N*</code> does not overwrite existing runs.</td></tr>
+<tr><td><b>Final test outputs</b></td><td><code>02_DiffTransFuse/reports/final_test_evaluation/</code></td><td><code>evaluate_final_test.py</code> writes here unconditionally. To reproduce, first copy the script and change <code>OUT_DIR</code> to a new folder (for example <code>reports/final_test_rerun/</code>), then compare with the stored CSVs.</td></tr>
+<tr><td><b>Final report and presentation files</b></td><td><code>03_Final_MTP_Report/</code></td><td>This guide and its assets; safe to regenerate.</td></tr>
+</table></div>
+<p>Check performed for this guide: every frozen file that is present in this copy matches its MD5 manifest (extension: 92 present, 0 mismatches; Poisson: 129 present, 0 mismatches). The other manifest entries are raw data, pools, checkpoints, or scripts moved into <code>scripts/</code>.</p>
+<p>Numerical note: GPU results reproduce bit-exactly only with the same batch layout (TF32 rounding), as stated in the README.</p>
+</div></details>
+</section>
+
+<!-- ================= SECTION 8 ================= -->
+<section class="main-sec" id="s8">
+<h2><span class="secnum">8</span>Conclusion, Limitations and Viva Preparation</h2>
+
+<details open><summary>8A · Project conclusion</summary><div class="body">
+<ul>
+<li><b>Problem:</b> computational ghost imaging needs thousands of single-pixel measurements; DGI with 500–5,000 shots is very noisy (10–17 dB PSNR on our test set).</li>
+<li><b>What we implemented:</b> a physically motivated simulator (linear luminance objects, Bernoulli(0.5) patterns, bucket values, calibrated DGI). It ran on 10,000 MedMNIST+ blood and tissue images with a strict train/val/test and seed protocol, and we trained five learned reconstructors: E1 U-Net, E2 loss variants, E3 residual diffusion, and E4a/E4b TransFusionNet.</li>
+<li><b>What worked:</b> deep learning gives about +11 dB over DGI at the same N. A U-Net at 1,000 shots matches or beats DGI at 10,000 shots on the pre-registered criterion (10× fewer measurements; 20× for blood). The advantage held under 5–30% Poisson bucket noise (Stage 1). E4a is the best PSNR model and E4b the best SSIM model on the held-out test, both statistically significantly above E1.</li>
+<li><b>What did not work:</b> extra loss terms did not raise PSNR (E2: −0.1 dB). Residual diffusion was 2–3 dB worse and ~260× slower than E1 (E3). E4's improvement is real but small (+0.05 to +0.15 dB) and its cause is not isolated.</li>
+<li><b>What we learned:</b> for this problem size, a simple supervised U-Net captures nearly all of the attainable gain; careful, honest evaluation matters more than architectural novelty.</li>
+</ul>
+</div></details>
+
+<details open id="s8-limits"><summary>8B · Limitations</summary><div class="body">
+<h4>Verified limitations (true of the work as done)</h4>
+<ol>
+<li><b>Simulation only:</b> no optical hardware, no photon-dose calibration, no quantum ghost imaging. Every "measurement" is a matrix product.</li>
+<li><b>Idealised patterns:</b> binary, independent, perfectly known Bernoulli(0.5) masks, not physical speckle, and no DMD imperfections.</li>
+<li><b>Noise:</b> E2–E4 and the main E1 results are <b>noise-free</b>. Only Stage-1 E1 was tested with Poisson bucket noise (f = 5/10/30%); no detector read noise, dark current, background light or pattern errors.</li>
+<li><b>Low resolution:</b> 64×64 objects only.</li>
+<li><b>One dataset family:</b> MedMNIST blood + pathology. No test on other microscopy modalities; tissue already shows a weaker result.</li>
+<li><b>Over-smoothing:</b> fine texture is lost, especially in tissue at 500–1,000 shots.</li>
+<li><b>E3→E4 input mismatch:</b> the frozen encoder sees [DGI, DGI] at t=0 instead of its training input [r_t, DGI]; bottleneck feature cosine similarity is only 0.38. So the "pretrained diffusion features" interpretation is not supported.</li>
+<li><b>No controlled ablation for E4:</b> its capacity (4.46 M trainable vs 1.93 M), optimizer, schedule and architecture all differ from E1 at once.</li>
+<li><b>One training run per model (seed 0):</b> no run-to-run variance; the CIs cover test-sample variation, not training randomness.</li>
+<li><b>E1 training cap:</b> most E1 best epochs sit at or near the 80-epoch limit, so E1 may be slightly under-trained compared with E4's 100-epoch budget.</li>
+<li><b>Latency benchmark:</b> one unrecorded GPU, batch 1, synthetic input.</li>
+<li><b>Model complexity:</b> E4 needs the E3 encoder plus its own weights per shot count: 8 E3/E4 checkpoints for 4 N values, and a separate model per N for every method.</li>
+</ol>
+<h4>Possible future concerns (not tested; do not present as findings)</h4>
+<ul><li>Whether models trained at one N work at another N; whether models trained on noise-free data degrade on real measurements; behaviour on objects unlike blood or tissue; hallucination risk on unusual samples.</li></ul>
+<div class="callout bad"><b class="t">Not for clinical use</b>This is a computational imaging research study, not a diagnostic tool.</div>
+</div></details>
+
+<details open><summary>8C · Future work <span class="tag future">PROPOSED</span></summary><div class="body">
+<ol>
+<li><b>Realistic noise:</b> Poisson + Gaussian read noise + background for E2–E4; train with noise augmentation.</li>
+<li><b>Better measurement models:</b> realistic DMD patterns (fill factor, contrast), optical blur, continuous speckle, structured patterns (Hadamard, learned patterns).</li>
+<li><b>Physics-informed learning:</b> add the measurement-consistency loss ‖A(Ô) − B‖² (already defined as <code>meas_loss</code> in <code>losses_v2.py</code> but never enabled), or unrolled networks that alternate network steps with measurement updates.</li>
+<li><b>Controlled E4 ablations:</b> random frozen encoder; trainable encoder; a U-Net with matched capacity and recipe; transformer removed; correct encoder input.</li>
+<li><b>One model for all N</b> (shot-count conditioning) instead of one model per N.</li>
+<li><b>Generalisation:</b> other microscopy datasets, higher resolution (128–256 px), cross-dataset tests.</li>
+<li><b>Multiple training seeds</b> to measure run-to-run variance.</li>
+<li><b>Physical validation:</b> a DMD + photodiode single-pixel setup on real slides.</li>
+</ol>
+</div></details>
+
+<details open id="s8-script"><summary>8D · Complete presentation script (recommended 18 slides)</summary><div class="body">
+<div class="callout warn"><b class="t">No final presentation file exists in the repository</b>The README mentions <code>01_UNet_Baseline/presentation/</code>, but that folder is not in this copy. Below is a <b>recommended</b> 18-slide structure built from the verified results. Each script can be copied. Speaking time ≈ 15–18 minutes.</div>
+<div id="slides"></div>
+</div></details>
+
+<details open id="s8-viva"><summary>8E · Viva question bank</summary><div class="body">
+<p>Grouped by topic. Click a question to reveal the answer. Hard questions also have a <b>technical</b> answer and a <b>one-liner</b> to say. Use the search box at the top to jump to any keyword.</p>
+<div class="noprint" style="margin:8px 0"><button id="openQA" style="padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--ink);cursor:pointer">Open all answers</button> <button id="closeQA" style="padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--ink);cursor:pointer">Close all</button> <span id="qaCount" style="font-size:13px;color:var(--muted)"></span></div>
+<div id="viva"></div>
+</div></details>
+
+<details open id="s8-rev"><summary>8F · Final quick revision sheet</summary><div class="body">
+<h4>30-second explanation</h4>
+<p>"Ghost imaging forms an image from a single-pixel detector and many random light patterns, but needs thousands of measurements. We simulated it on 10,000 blood and tissue microscopy images and trained neural networks to turn the noisy low-shot DGI reconstruction into a clean image. A U-Net at 1,000 shots matches DGI at 10,000 shots, a 10× reduction. A transformer-based model, E4, gave a small further gain and is 60× faster than diffusion."</p>
+<h4>One-minute explanation</h4>
+<p>Add: "We tried four ideas. Loss changes traded PSNR for SSIM. A residual diffusion model was 2–3 dB worse and very slow. A transformer decoder on a frozen diffusion encoder was the best: +0.05 to +0.15 dB PSNR (E4a) and +0.01 to +0.03 SSIM (E4b) over the U-Net, statistically significant but small, at about 4× the U-Net's inference time. Everything is simulation, mostly noise-free, at 64×64."</p>
+<h4>Five-minute explanation</h4>
+<p>Slides 1–3 (problem) → 4–6 (GI, DGI, why many shots) → 7–8 (dataset, simulation) → 9–10 (U-Net + Stage-1 result) → 11–13 (E2, E3, E4) → 14–15 (final test table + statistics) → 17 (limitations). Use the first sentence of each slide script.</p>
+<h4>Pipeline</h4>
+<p>MedMNIST 64×64 RGB → linear luminance [0,1] → Bernoulli(0.5) patterns (seeded) → Bᵢ = ΣPᵢO, Rᵢ = ΣPᵢ → calibrated DGI at N = 500/1k/2k/5k (nested), clip [0,1] → network → clip → PSNR/SSIM/MSE/r/edge-r vs O.</p>
+<h4>Architecture details</h4>
+<div class="tw"><table>
+<tr><th>Model</th><th>Key facts</th></tr>
+<tr><td>E1</td><td>U-Net, base 32, depth 3 (64→32→16→8), [Conv3×3-ReLU]×2, MaxPool, ConvT2×2, concat skips, 1×1 linear head, 1,925,025 params, MSE, Adam 1e-4, batch 16, ≤80 epochs</td></tr>
+<tr><td>E2a/b/c</td><td>same net; MSE + 0.1·(1−SSIM) / + 0.05·Sobel-L1 / both</td></tr>
+<tr><td>E3a</td><td>Diffusion U-Net, 2,999,393 params, input [r_t, DGI], ε-prediction, L1, T=1000 linear β 1e-4→0.02, DDIM 100 steps, residual r₀ = O − DGI</td></tr>
+<tr><td>E4a/b</td><td>frozen E3a encoder ([DGI,DGI], t=0) → 64 tokens × 256 → 4 pre-norm transformer blocks (4-head self-attention, MLP ×4) → 3 FusionBlocks (concat up + skip + resized DGI → 2×Conv-GN-SiLU → SE) → Conv3×3; 4,460,097 trainable; MSE (a) / MSE + 0.1·SSIM (b); AdamW, ≤100 epochs</td></tr>
+</table></div>
+<h4>Numbers to remember (final test, 6,000 pairs/N)</h4>
+<div class="tw"><table>
+<tr><th>N</th><th class="n">DGI</th><th class="n">E1</th><th class="n">E2a</th><th class="n">E3a</th><th class="n">E4a</th><th class="n">E4b</th></tr>
+<tr><td>PSNR 500</td><td class="n">9.99</td><td class="n">21.21</td><td class="n">21.13</td><td class="n">18.49</td><td class="n"><b>21.35</b></td><td class="n">21.31</td></tr>
+<tr><td>PSNR 1000</td><td class="n">11.66</td><td class="n">22.80</td><td class="n">22.71</td><td class="n">20.05</td><td class="n"><b>22.85</b></td><td class="n">22.79</td></tr>
+<tr><td>PSNR 2000</td><td class="n">13.76</td><td class="n">24.45</td><td class="n">24.41</td><td class="n">22.13</td><td class="n"><b>24.60</b></td><td class="n">24.50</td></tr>
+<tr><td>PSNR 5000</td><td class="n">17.03</td><td class="n">26.65</td><td class="n">26.56</td><td class="n">24.45</td><td class="n"><b>26.78</b></td><td class="n">26.59</td></tr>
+<tr><td>SSIM 1000</td><td class="n">0.204</td><td class="n">0.669</td><td class="n">0.686</td><td class="n">0.571</td><td class="n">0.678</td><td class="n"><b>0.692</b></td></tr>
+</table></div>
+<p>Also: Stage-1 DGI-10,000 test PSNR 19.70 / SSIM 0.534 · U-Net-1,000 passes vs DGI-10k (all), blood from 500, tissue only at 5,000 · Latency 1.05 / 275.26 / 4.46 ms → 61.7× · Dataset 10,000 = 7,000/1,000/2,000 · 32 sequences per training image · Test seeds 3040–3042.</p>
+<h4>Formulas</h4>
+<p>Bᵢ = Σₓ Pᵢ(x)O(x) · G(x) = ⟨(B−⟨B⟩)(P(x)−⟨P(x)⟩)⟩ · DGI(x) = ⟨(Bᵢ − (⟨B⟩/⟨R⟩)Rᵢ)(Pᵢ(x)−⟨P(x)⟩)⟩ · Ô = clip(DGI/σ² + ⟨B⟩/⟨R⟩), σ² = 0.25 · PSNR = 10 log₁₀(1/MSE) · SSIM = l·c·s · r_t = √ᾱ_t r₀ + √(1−ᾱ_t) ε · Attention = softmax(QKᵀ/√d)V</p>
+<h4>Terminology and full forms</h4>
+<p><b>GI</b> ghost imaging · <b>CGI</b> computational GI · <b>DGI</b> differential GI · <b>DMD</b> digital micromirror device · <b>SLM</b> spatial light modulator · <b>PSNR</b> peak signal-to-noise ratio · <b>SSIM</b> structural similarity index measure · <b>MSE</b> mean squared error · <b>CNN</b> convolutional neural network · <b>ReLU</b> rectified linear unit · <b>SiLU</b> sigmoid linear unit · <b>GELU</b> Gaussian error linear unit · <b>GN</b> GroupNorm · <b>LN</b> LayerNorm · <b>SE</b> squeeze-and-excitation · <b>DDPM/DDIM</b> denoising diffusion probabilistic / implicit models · <b>MLP</b> multi-layer perceptron · <b>CI</b> confidence interval · <b>AdamW</b> Adam with decoupled weight decay · <b>MedMNIST</b> medical MNIST benchmark.</p>
+<h4>Top 25 viva questions (answers in 8E)</h4>
+<ol id="top25"></ol>
+<h4>Common mistakes to avoid</h4>
+<ul>
+<li>❌ "We built an optical setup." → ✅ "Everything is computational simulation."</li>
+<li>❌ "E4 uses cross-attention." → ✅ "Self-attention at the bottleneck; CNN concatenation + SE fusion in the decoder."</li>
+<li>❌ "E4 is better because of pretrained diffusion features." → ✅ "E4 is slightly better; the cause isn't isolated, and the encoder input is out of distribution."</li>
+<li>❌ "E1 is better than E4a in PSNR." → ✅ "E4a is 0.05–0.15 dB higher, significant but small."</li>
+<li>❌ "E4b is the best model." → ✅ "E4b has the best SSIM; its PSNR is tied with or below E1 at some N."</li>
+<li>❌ "Diffusion improved results." → ✅ "Diffusion was 2–3 dB worse and ~260× slower than E1."</li>
+<li>❌ "We tested with realistic noise." → ✅ "Only Poisson bucket noise, only for the Stage-1 U-Net."</li>
+<li>❌ Mixing Stage-1 test numbers (seeds 2026–2029, e.g. E1 21.33) with final-test numbers (seeds 3040–3042, e.g. E1 21.21). Say which one you quote.</li>
+<li>❌ "Significant" = "large". → ✅ Significant means reliably non-zero; the effect is small.</li>
+<li>❌ Calling the error maps measured results. → ✅ They are illustrative, computed from the saved figure panels.</li>
+</ul>
+</div></details>
+</section>
+<footer>Generated from the repository contents on 2026-11-30. Numbers verified against CSV/JSON result files; see PROJECT_FACT_CHECK.md. Works offline; no external resources.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- verified data: 02_DiffTransFuse/reports/final_test_evaluation/test_summary.csv ---------- */
+var N=[500,1000,2000,5000];
+var M=["DGI","E1","E2a","E3a","E4a","E4b"];
+var COL={DGI:"--c-dgi",E1:"--c-e1",E2a:"--c-e2a",E3a:"--c-e3a",E4a:"--c-e4a",E4b:"--c-e4b"};
+var D={
+ PSNR:{DGI:[9.9901,11.6634,13.7564,17.0273],E1:[21.2124,22.8002,24.4527,26.6512],E2a:[21.1285,22.7084,24.4095,26.5577],E3a:[18.4860,20.0538,22.1306,24.4535],E4a:[21.3547,22.8495,24.5989,26.7795],E4b:[21.3105,22.7913,24.4963,26.5909]},
+ SSIM:{DGI:[0.1390,0.2041,0.2906,0.4279],E1:[0.5787,0.6686,0.7412,0.8203],E2a:[0.6051,0.6861,0.7545,0.8263],E3a:[0.4837,0.5710,0.6624,0.7592],E4a:[0.5920,0.6776,0.7480,0.8229],E4b:[0.6120,0.6924,0.7593,0.8304]},
+ MSE:{DGI:[0.1358,0.0973,0.0628,0.0306],E1:[0.0109,0.0076,0.0053,0.0032],E2a:[0.0112,0.0078,0.0054,0.0033],E3a:[0.0200,0.0133,0.0089,0.0050],E4a:[0.0106,0.0075,0.0051,0.0031],E4b:[0.0108,0.0077,0.0053,0.0032]},
+ r:{DGI:[0.3139,0.4349,0.5745,0.7509],E1:[0.8054,0.8611,0.9029,0.9418],E2a:[0.8072,0.8628,0.9045,0.9428],E3a:[0.7099,0.7697,0.8431,0.9004],E4a:[0.8113,0.8635,0.9053,0.9429],E4b:[0.8127,0.8652,0.9062,0.9435]},
+ edge:{DGI:[0.1126,0.2036,0.3333,0.5384],E1:[0.5651,0.6729,0.7632,0.8526],E2a:[0.5730,0.6778,0.7653,0.8535],E3a:[0.4294,0.5278,0.6497,0.7729],E4a:[0.5811,0.6798,0.7706,0.8559],E4b:[0.5844,0.6832,0.7703,0.8557]}
+};
+/* paired_bootstrap.csv */
+var BOOT={
+ "E4a-PSNR":[[0.142281,0.129597,0.155253],[0.049355,0.028878,0.067503],[0.146211,0.134968,0.158366],[0.128351,0.119844,0.136398]],
+ "E4b-PSNR":[[0.098088,0.081267,0.113868],[-0.008909,-0.023375,0.007233],[0.043624,0.029260,0.057809],[-0.060304,-0.078902,-0.041584]],
+ "E4a-SSIM":[[0.013230,0.012591,0.013892],[0.009042,0.008499,0.009585],[0.006812,0.006403,0.007245],[0.002655,0.002365,0.002955]],
+ "E4b-SSIM":[[0.033278,0.032153,0.034395],[0.023872,0.023005,0.024732],[0.018110,0.017486,0.018750],[0.010079,0.009744,0.010438]]
+};
+var LAT=[["E1 U-Net",1.05,"E1"],["E3a DDIM-100",275.26,"E3a"],["E4a",4.46,"E4a"],["E4b",4.46,"E4b"]];
+
+function cv(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||"#888";}
+function el(id){return document.getElementById(id);}
+function fmt(v,d){var f=Math.pow(10,d);return (Math.round(v*f+(v>=0?1e-7:-1e-7))/f).toFixed(d);}
+
+/* ---------- tables ---------- */
+function makeTable(id,metric,dec,higher,label){
+  var t=el(id); if(!t) return;
+  var h="<tr><th>N</th>"+M.map(function(m){return '<th class="n">'+m+"</th>";}).join("")+"</tr>";
+  N.forEach(function(n,i){
+    var learned=M.filter(function(m){return m!=="DGI";});
+    var best=learned.reduce(function(a,m){return (higher?D[metric][m][i]>D[metric][a][i]:D[metric][m][i]<D[metric][a][i])?m:a;},learned[0]);
+    h+="<tr><td>"+n.toLocaleString()+"</td>"+M.map(function(m){var v=fmt(D[metric][m][i],dec);return '<td class="n">'+(m===best?"<b>"+v+"</b>":v)+"</td>";}).join("")+"</tr>";
+  });
+  t.innerHTML=h;
+}
+makeTable("tblPSNR","PSNR",2,true);
+makeTable("tblSSIM","SSIM",3,true);
+(function(){
+  var t=el("tblOther"); var h='<tr><th>Metric</th><th>N</th>'+M.map(function(m){return '<th class="n">'+m+'</th>';}).join("")+"</tr>";
+  [["MSE","MSE (↓)",4,false],["r","Pearson r (↑)",3,true],["edge","edge-r (↑)",3,true]].forEach(function(spec){
+    N.forEach(function(n,i){
+      var learned=M.slice(1); var best=learned.reduce(function(a,m){return (spec[3]?D[spec[0]][m][i]>D[spec[0]][a][i]:D[spec[0]][m][i]<D[spec[0]][a][i])?m:a;},learned[0]);
+      h+="<tr><td>"+(i===0?spec[1]:"")+"</td><td>"+n+"</td>"+M.map(function(m){var v=fmt(D[spec[0]][m][i],spec[2]);return '<td class="n">'+(m===best?"<b>"+v+"</b>":v)+"</td>";}).join("")+"</tr>";
+    });
+  });
+  t.innerHTML=h;
+})();
+
+/* ---------- line chart ---------- */
+function lineChart(id,metric,ylab,ymin,ymax,ystep,dec){
+  var W=760,H=340,L=58,R=18,T=18,B=48, host=el(id); if(!host) return;
+  var xs=function(i){return L+i*(W-L-R)/3;};
+  var ys=function(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ylab+' versus shot count">';
+  for(var v=ymin; v<=ymax+1e-9; v+=ystep){ s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="'+cv("--line")+'" stroke-width="1"/><text x="'+(L-8)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="12" class="muted">'+fmt(v,dec)+'</text>'; }
+  N.forEach(function(n,i){ s+='<text x="'+xs(i)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="12" class="muted">'+n.toLocaleString()+'</text>'; });
+  s+='<text x="'+((W+L)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13">shots N (nested prefixes; evenly spaced, not to scale)</text>';
+  s+='<text transform="translate(16 '+((H-B+T)/2)+') rotate(-90)" text-anchor="middle" font-size="13">'+ylab+'</text>';
+  M.forEach(function(m){
+    var c=cv(COL[m]); var pts=D[metric][m].map(function(v,i){return xs(i)+","+ys(v);}).join(" ");
+    var dash=(m==="DGI")?' stroke-dasharray="6 4"':'';
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.4"'+dash+'/>';
+    D[metric][m].forEach(function(v,i){ s+='<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="'+c+'"><title>'+m+' N='+N[i]+': '+fmt(v,dec===0?2:4)+'</title></circle>'; });
+    var last=D[metric][m][3]; s+='';
+  });
+  s+="</svg>"; host.innerHTML=s;
+}
+function legend(id,list){var e=el(id); if(!e) return; e.innerHTML=list.map(function(m){return '<span style="--c:var('+COL[m]+')">'+m+'</span>';}).join("");}
+
+/* ---------- delta (paired bootstrap) chart ---------- */
+function deltaChart(){
+  var host=el("chDelta"); if(!host) return;
+  var W=760,H=300,T=30,B=46, panels=[["PSNR","Δ PSNR vs E1 (dB)",-0.1,0.2,0.05,2],["SSIM","Δ SSIM vs E1",-0.005,0.04,0.005,3]];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Paired bootstrap differences versus E1">';
+  panels.forEach(function(p,pi){
+    var x0=pi*(W/2)+56, x1=(pi+1)*(W/2)-12, ys=function(v){return T+(1-(v-p[2])/(p[3]-p[2]))*(H-T-B);};
+    s+='<text x="'+((x0+x1)/2)+'" y="18" text-anchor="middle" font-size="13" font-weight="700">'+p[1]+'</text>';
+    for(var v=p[2]; v<=p[3]+1e-9; v+=p[4]){ s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="'+cv("--line")+'"/><text x="'+(x0-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="11" class="muted">'+(v>0?"+":"")+fmt(v,p[5])+'</text>'; }
+    s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+ys(0)+'" y2="'+ys(0)+'" stroke="'+cv("--ink2")+'" stroke-width="1.5"/>';
+    var gw=(x1-x0)/4;
+    N.forEach(function(n,i){
+      var gx=x0+i*gw; s+='<text x="'+(gx+gw/2)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11" class="muted">N='+n+'</text>';
+      ["E4a","E4b"].forEach(function(m,k){
+        var d=BOOT[m+"-"+p[0]][i], c=cv(COL[m]), bx=gx+gw*0.18+k*gw*0.34, bw=gw*0.28;
+        var y0=ys(0), y1=ys(d[0]);
+        s+='<rect x="'+bx+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.max(1,Math.abs(y1-y0))+'" fill="'+c+'" opacity="0.85"><title>'+m+' − E1 '+p[0]+' N='+n+': '+d[0].toFixed(4)+' ['+d[1].toFixed(4)+', '+d[2].toFixed(4)+']</title></rect>';
+        var cx=bx+bw/2; s+='<line x1="'+cx+'" x2="'+cx+'" y1="'+ys(d[1])+'" y2="'+ys(d[2])+'" stroke="'+cv("--ink")+'" stroke-width="1.5"/><line x1="'+(cx-4)+'" x2="'+(cx+4)+'" y1="'+ys(d[1])+'" y2="'+ys(d[1])+'" stroke="'+cv("--ink")+'"/><line x1="'+(cx-4)+'" x2="'+(cx+4)+'" y1="'+ys(d[2])+'" y2="'+ys(d[2])+'" stroke="'+cv("--ink")+'"/>';
+      });
+    });
+  });
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" class="muted">bar = paired mean difference (model − E1); whisker = 95% CI; above 0 = better than E1</text></svg>';
+  host.innerHTML=s; legend("lgDelta",["E4a","E4b"]);
+}
+/* ---------- latency chart (log scale) ---------- */
+function latChart(){
+  var host=el("chLat"); if(!host) return;
+  var W=760,H=210,L=120,R=70,T=22,rowH=40, lg=function(v){return Math.log10(v);}, xmin=lg(0.5), xmax=lg(500);
+  var xs=function(v){return L+(lg(v)-xmin)/(xmax-xmin)*(W-L-R);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Inference latency, log scale">';
+  [1,10,100].forEach(function(v){ s+='<line x1="'+xs(v)+'" x2="'+xs(v)+'" y1="'+T+'" y2="'+(T+rowH*4)+'" stroke="'+cv("--line")+'"/><text x="'+xs(v)+'" y="'+(T+rowH*4+16)+'" text-anchor="middle" font-size="11" class="muted">'+v+' ms</text>'; });
+  LAT.forEach(function(r,i){ var y=T+i*rowH+8, c=cv(COL[r[2]]);
+    s+='<text x="'+(L-8)+'" y="'+(y+17)+'" text-anchor="end" font-size="13">'+r[0]+'</text><rect x="'+L+'" y="'+y+'" width="'+(xs(r[1])-L)+'" height="24" rx="3" fill="'+c+'"><title>'+r[0]+': '+r[1]+' ms</title></rect><text x="'+(xs(r[1])+6)+'" y="'+(y+17)+'" font-size="13" font-weight="700">'+r[1]+'</text>'; });
+  s+='<text x="'+(W/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" class="muted">mean ms per image, batch 1, CUDA, log scale (latency_benchmark.csv)</text></svg>';
+  host.innerHTML=s;
+}
+function drawCharts(){
+  lineChart("chPSNR","PSNR","PSNR (dB)",8,28,4,0); legend("lgPSNR",M);
+  lineChart("chSSIM","SSIM","SSIM",0.1,0.9,0.1,1); legend("lgSSIM",M);
+  deltaChart(); latChart();
+}
+drawCharts();
+
+/* ---------- error maps ---------- */
+(function(){
+  var host=el("errMaps"); if(!host) return;
+  var sets=[["N1000_0000","N = 1,000 · blood_test_002765"],["N1000_4499","N = 1,000 · path_test_006597 (tissue)"],["N500_2999","N = 500 · blood_test_003004 (multi-cell)"],["N5000_0000","N = 5,000 · blood_test_002765"]];
+  var names=[["dgi","DGI"],["e1","E1"],["e2a","E2a"],["e3a","E3a"],["e4a","E4a"],["e4b","E4b"]];
+  host.innerHTML=sets.map(function(st){return '<figure><div class="errgrid">'+names.map(function(n){return '<div class="tile"><img src="guide_assets/err_'+st[0]+'_'+n[0]+'.png" alt="error map '+n[1]+' '+st[0]+'">'+n[1]+'</div>';}).join("")+'</div><figcaption><b>|GT − reconstruction|, '+st[1]+'.</b> Illustrative, from the saved figure panels.</figcaption></figure>';}).join("");
+})();
+
+/* ---------- slides ---------- */
+var SLIDES=[
+{t:"Title & team",s:"Project title, team B23147/B23139/B23235, guide, CQST IIT Mandi.",e:"Introduce yourselves and the one-sentence goal.",w:"Good morning. Our MTP is AI-based low-shot computational ghost imaging for microscopy. In one sentence: we reconstruct microscopy images from very few single-pixel measurements by combining classical differential ghost imaging with deep learning. All of this is done in simulation.",p:"Say 'simulation' early.",q:"Is this experimental or simulated? → Fully computational simulation."},
+{t:"Motivation: imaging with one pixel",s:"Camera vs single-pixel detector; why single-pixel imaging is interesting.",e:"Ghost imaging gives images where cameras are hard to use.",w:"A normal camera has millions of pixels. Ghost imaging uses just one light detector, called a bucket detector, plus a sequence of known random light patterns. That is attractive at wavelengths where cameras are expensive, or in low light. The problem is that it needs thousands of measurements, and that takes time and light dose.",p:"These applications are background motivation, not things we tested.",q:"Where is GI used? → IR/THz/X-ray single-pixel imaging, low-light imaging, imaging through scattering (literature)."},
+{t:"Problem statement & objective",s:"Low-shot GI: N = 500–5,000 instead of ≥10,000.",e:"Fewer shots means a noisier reconstruction; the network removes the noise.",w:"Our objective: given only 500 to 5,000 measurements, reconstruct a 64 by 64 microscopy image that is as good as, or better than, conventional DGI with 10,000 measurements. Then we test whether advanced architectures beat a simple U-Net.",p:"Define 'shot' = one pattern + one bucket value.",q:"Why 64×64? → MedMNIST+ resolution; keeps the simulation and training tractable."},
+{t:"How ghost imaging works",s:"Optical CGI diagram (Section 2.3) + bucket formula.",e:"The correlation between pattern and bucket reveals the image.",w:"Each pattern lights roughly half of the pixels at random. The bucket detector records one number: the total light, the sum of pattern times object. A pixel that is bright pushes the bucket up whenever it is lit. So if we correlate the bucket values with each pixel's on/off history over many patterns, the image appears. We never photograph it directly.",p:"B_i = Σ P_i·O; G(x) = covariance of B and P(x).",q:"How can you reconstruct without a camera? → correlation over many known patterns."},
+{t:"DGI and why many shots are needed",s:"GI vs DGI formula; CGI-vs-DGI curve (Figure 2.2).",e:"DGI removes pattern-brightness fluctuations; noise still falls only as 1/N.",w:"Plain correlation GI is very noisy, because patterns with more lit pixels give bigger bucket values regardless of the object. Differential GI subtracts that effect using the pattern's total intensity. On our onion image, DGI is far better than plain GI at every N. But even DGI's error only falls as one over N: at 500 shots our test PSNR is about 10 dB.",p:"S_i = B_i − (⟨B⟩/⟨R⟩)R_i; calibrate /σ² + k.",q:"Why DGI not GI? → noise depends on object contrast, not total brightness."},
+{t:"Our approach in one picture",s:"Pipeline figure (Figure 1.1).",e:"Simulate → DGI → network → evaluate.",w:"Our pipeline: take a clean microscopy image, simulate random Bernoulli patterns and bucket values, compute calibrated DGI from the first N shots, and feed that DGI image to a neural network trained to output the clean image. We compare the output with the original using PSNR, SSIM and other metrics.",p:"Nested shot counts: N=500 is the first 500 of the same 10,000 patterns.",q:"Why nested prefixes? → isolates the effect of N."},
+{t:"Dataset",s:"Contact sheet (Figure 3.1); counts and preprocessing.",e:"10,000 MedMNIST+ images; strict splits.",w:"We used MedMNIST+: 5,000 blood-cell and 5,000 pathology-tissue images at 64 by 64. We converted them to linear luminance, because a detector integrates physical intensity, removed one exact duplicate and 47 near-blank images, and split them 7,000 / 1,000 / 2,000 from the official splits.",p:"Tissue test split is from a different clinical centre.",q:"How do you prevent leakage? → separate images and separate pattern seeds; the test set is never loaded in training."},
+{t:"Simulation protocol & seeds",s:"Seed table (Section 3.2).",e:"Reproducible randomness; train, val and test use different patterns.",w:"Every training image has 32 independent pattern sequences, and each epoch uses a different one, so the network sees many noise realisations of the same cell. Validation and test use completely different seeds. So we test on new images measured with new patterns.",p:"Train 30M+10,000k+i; val 2040–42; final test 3040–42.",q:"Role of the seed? → reproducibility and separating train/test measurements."},
+{t:"E1: U-Net baseline",s:"U-Net diagram (Figure 4.1).",e:"Encoder–decoder with skip connections, 1.9 M params, MSE.",w:"Our baseline is a three-level U-Net. The encoder shrinks the image to 8 by 8 to capture global structure, the decoder grows it back, and skip connections carry fine detail across. It has 1.9 million parameters and is trained with MSE loss: one model per shot count.",p:"Adam 1e-4, batch 16, ≤80 epochs, patience 10.",q:"Why skip connections? → recover spatial detail lost in pooling."},
+{t:"Stage-1 result: 10× fewer measurements",s:"SSIM-vs-shots figure (Figure 4.4) + pass table.",e:"U-Net-1,000 ≥ DGI-10,000 on the pre-registered rule.",w:"On the test set, the U-Net at 1,000 shots met our pre-registered criterion against DGI at 10,000 shots: a tenfold reduction. Blood already passes at 500 shots. Tissue needs 5,000, because the network smooths fine texture. The result also held with 5 to 30 percent Poisson bucket noise.",p:"Rule: paired bootstrap lower bound ≥ −0.02 SSIM and ≥ −0.01 r, fixed before training.",q:"Why does tissue need more shots? → fine texture is harder; the U-Net over-smooths it."},
+{t:"E2: loss-function experiments",s:"E2 table (Section 5.2).",e:"SSIM loss → SSIM up, PSNR down; edge loss → little effect.",w:"To fight blur, we added SSIM and Sobel-edge terms to the loss. SSIM went up by up to 0.03, but PSNR dropped by about 0.1 dB in every variant. That is expected: PSNR is a function of MSE, so pure MSE training already aims at the best PSNR. Losses move you along a trade-off.",p:"λ_ssim = 0.1, λ_edge = 0.05.",q:"Why did PSNR drop? → the objective is no longer pure MSE."},
+{t:"E3: residual diffusion",s:"E3 diagram; val table.",e:"Diffusion learns the residual O − DGI; 100 DDIM steps.",w:"Next we tried a conditional diffusion model that learns the correction between DGI and the true image, sampled with 100 DDIM steps. It was 2.2 to 2.8 dB worse than the U-Net and about 260 times slower. Our task is nearly deterministic, so iterative generation from noise adds error rather than detail. This was a negative result, and we report it as one.",p:"T=1000, linear β, ε-prediction with L1 loss.",q:"Why did diffusion underperform? → error accumulation; generative detail is penalised by PSNR; direct regression is easier here."},
+{t:"E4: TransFusionNet",s:"E4 diagram (Section 5.4).",e:"Frozen E3 encoder → transformer self-attention → CNN fusion decoder; single pass.",w:"E4 keeps the trained E3 encoder frozen and replaces the 100-step sampler with a single-pass decoder. The 8 by 8 bottleneck becomes 64 tokens processed by four transformer blocks with four-head self-attention, so every region can use information from every other region. The decoder concatenates encoder skips and the DGI at each scale and uses squeeze-and-excitation channel attention. E4a uses MSE loss; E4b adds 0.1 SSIM.",p:"Self-attention, not cross-attention. 4.46 M trainable params.",q:"Self vs cross attention? → Q, K, V from the same tokens vs from different sources."},
+{t:"Final held-out test results",s:"PSNR and SSIM charts and tables (Section 6.2).",e:"E4a best PSNR, E4b best SSIM; all learned ≈ +11 dB over DGI.",w:"On 2,000 held-out test images with new pattern seeds, all learned models are about 11 dB above DGI. E4a has the highest PSNR at every shot count, for example 22.85 versus 22.80 dB for the U-Net at 1,000 shots. E4b has the highest SSIM, 0.692 at 1,000 shots. Diffusion is last among the learned models.",p:"6,000 test pairs per N; checkpoints frozen beforehand.",q:"Is E4 better than E1? → yes, slightly and significantly."},
+{t:"Statistics and speed",s:"Paired bootstrap chart + latency chart.",e:"Significant ≠ large; 61.7× faster than diffusion.",w:"Paired bootstrap confidence intervals show E4a's gain over the U-Net is between 0.05 and 0.15 dB, and always above zero, so it is statistically significant, but practically small. E4b trades PSNR for SSIM and is actually worse than E1 in PSNR at 5,000 shots. E4 runs in 4.5 milliseconds per image, 62 times faster than diffusion, but about 4 times slower than the U-Net.",p:"Benchmark: CUDA, batch 1, 20 reps after 5 warm-ups; GPU model not recorded.",q:"Statistical vs practical significance?"},
+{t:"Visual comparison",s:"Gallery + error maps (Section 6.6).",e:"Single-pass models look alike; diffusion adds wrong texture; errors concentrate at edges.",w:"Visually, the U-Net and E4 outputs are almost identical. The difference only shows in averages over thousands of images. Diffusion visibly invents texture. The illustrative error maps show that the remaining error is mostly at cell edges and in fine texture: the over-smoothing limitation.",p:"Error maps are illustrative, computed from saved figure panels.",q:"Where does the model fail? → fine texture, tissue, edges at low N."},
+{t:"Limitations & honest caveats",s:"Limitations list (Section 8B).",e:"Simulation, idealised patterns, mostly noise-free, single dataset, E4 cause not isolated.",w:"Our main limitations: everything is simulation with ideal binary patterns. E2 to E4 are noise-free. The images are 64 by 64 from one dataset family. And for E4, the frozen encoder receives inputs that differ from its training inputs, and we did not run a controlled ablation, so we cannot say the gain comes from pretrained diffusion features.",p:"Feature cosine similarity drops to 0.38 at the bottleneck.",q:"Can this work on real hardware? → not tested; needs realistic noise and pattern models first."},
+{t:"Conclusion & future work",s:"Key takeaways + proposed work.",e:"Learning gives a 10× shot reduction; the simple U-Net is very strong.",w:"To conclude: deep learning reduces the measurements needed for ghost imaging of microscopy images by about ten times in simulation. A simple U-Net captures most of the gain; diffusion did not help; a transformer fusion model gave a small, significant improvement at low cost. Next steps are realistic noise, physics-informed losses, controlled ablations, and validation on a real single-pixel setup. Thank you.",p:"End on the honest message.",q:"What is your main contribution? → controlled protocol + evidence that learning gives about a 10× reduction + honest comparison of advanced models."}
+];
+(function(){
+  var host=el("slides"); if(!host) return;
+  host.innerHTML=SLIDES.map(function(s,i){
+    return '<details class="slide"><summary>Slide '+(i+1)+' · '+s.t+'</summary><div class="body">'+
+    '<p><b>What the slide shows:</b> '+s.s+'</p><p><b>Simple explanation:</b> '+s.e+'</p>'+
+    '<p><b>What to say:</b></p><div class="copywrap"><button class="copybtn" data-copy>Copy</button><div class="script">'+s.w+'</div></div>'+
+    '<p><b>Technical points:</b> '+s.p+'</p><p><b>Likely question:</b> '+s.q+'</p></div></details>';
+  }).join("");
+})();
+
+/* ---------- viva bank ---------- */
+/* [topic, question, simple answer, technical answer (optional), one-liner (optional), top25 flag] */
+var Q=[
+["1. Basic project questions","What is your project in one sentence?","We simulate single-pixel ghost imaging of microscopy images with few measurements and train neural networks to turn the noisy DGI reconstruction into a clean image.","","Low-shot simulated ghost imaging + deep-learning reconstruction.",1],
+["1. Basic project questions","What is the main result?","A U-Net at 1,000 shots is at least as good as conventional DGI at 10,000 shots on our pre-registered criterion: about 10× fewer measurements. On the final test, E4a gave the best PSNR and E4b the best SSIM, only slightly above the U-Net.","","10× fewer shots; E4 adds a small extra gain.",1],
+["1. Basic project questions","Is this a hardware experiment?","No. It is entirely computational simulation. Patterns, bucket values and DGI are computed with NumPy.","","Pure simulation, no optics.",1],
+["1. Basic project questions","Why microscopy images?","Microscopy is a natural use case (low light, light-sensitive samples), and MedMNIST provides many licensed, standardised blood and tissue images at 64×64.","","Realistic biological structure, open dataset."],
+["1. Basic project questions","What are E1, E2, E3, E4?","E1 U-Net baseline; E2 the same U-Net with SSIM/edge losses; E3 residual diffusion U-Net; E4 TransFusionNet (frozen E3 encoder + transformer + fusion decoder), with E4a (MSE) and E4b (MSE+SSIM).","","Baseline → loss → diffusion → transformer."],
+["1. Basic project questions","What is new in your work?","A carefully controlled simulation and evaluation protocol (separate seeds, nested shots, pre-registered pass rule, frozen checkpoints, paired bootstrap on a held-out test), plus an honest comparison showing which advanced models help and which do not.","","Rigorous protocol and honest negative results."],
+["2. Ghost imaging fundamentals","What is ghost imaging?","A method that forms an image by correlating a single-pixel (bucket) detector's readings with the known light patterns that illuminated the object.","Historically two-arm: a reference camera records speckle while the bucket sees the object; the image appears in the intensity correlation ⟨ΔB ΔI(x)⟩.","Image from correlations, not from a camera.",1],
+["2. Ghost imaging fundamentals","Why is it called 'ghost'?","Neither detector alone sees the image: the bucket has no spatial information and the pattern arm never sees the object. The image appears only in their correlation, like a 'ghost'.","",""],
+["2. Ghost imaging fundamentals","Why do we need a bucket detector?","It is the only measurement of the object: it collects all transmitted light into one number per pattern. Cheap, fast, sensitive single-pixel detectors exist where cameras do not.","In our simulation, the bucket is Bᵢ = ΣPᵢ(x)O(x), the inner product of pattern and object.","It's our only measurement of the object: one number per pattern.",1],
+["2. Ghost imaging fundamentals","How can you reconstruct an image without capturing it directly?","Because we know every pattern. If pixel x is bright, the bucket is higher whenever x is lit. Averaging (bucket deviation × pattern deviation) over many patterns gives a value proportional to O(x).","E[(B−⟨B⟩)(P(x)−⟨P(x)⟩)] = σ²·O(x) for i.i.d. patterns.","Correlate buckets with known patterns.",1],
+["2. Ghost imaging fundamentals","What is a speckle pattern, and do you use it?","Speckle is the random grainy intensity pattern from coherent light through a diffuser. We do not simulate speckle; we use ideal binary Bernoulli patterns, as a DMD would display.","",""],
+["2. Ghost imaging fundamentals","Why random patterns?","Random independent patterns probe all pixels without bias, so correlation gives an unbiased estimate of each pixel. They are also simple to generate from a seed.","Independence gives E[G] = σ²O exactly; structured bases (Hadamard) are an alternative, but were not used here.","Unbiased, independent probes of every pixel.",1],
+["2. Ghost imaging fundamentals","What happens when you reduce the number of shots?","The correlation estimate gets noisier: MSE grows roughly like 1/N. At 500 shots DGI PSNR is about 10 dB, and the cell is barely visible.","We estimate 4,096 pixels from N numbers; at N=500 the system is heavily under-determined.","Noise grows ~1/N; the problem becomes under-determined.",1],
+["2. Ghost imaging fundamentals","What is a shot?","One illumination pattern and its single bucket measurement.","",""],
+["3. Computational ghost imaging","What is computational ghost imaging?","GI where the patterns are generated by a computer and projected (for example by a DMD), so no reference camera is needed: the patterns are known exactly.","",""],
+["3. Computational ghost imaging","Which parts of your work are theory and which are implemented?","Optical setups, speckle, DMD/SLM and hardware motivation are theory. Implemented: pattern generation, bucket simulation, GI/DGI reconstruction, all networks, training and evaluation.","",""],
+["3. Computational ghost imaging","Is your simulation physically realistic?","Partly. Linear-light luminance objects and calibrated DGI are physically motivated, but the patterns are ideal, buckets are noise-free (except the Stage-1 Poisson study), and there is no optical blur.","",""],
+["3. Computational ghost imaging","What does 'calibrated' DGI mean?","We divide by the known pattern variance 0.25 and add back k = ⟨B⟩/⟨R⟩, so the output is in the object's own [0,1] units with no per-image fitting, then clip to [0,1].","",""],
+["4. Random patterns and seeds","Why Bernoulli distribution?","Each pixel is a fair coin flip: on or off. Binary suits DMD hardware, and independent Bernoulli pixels make GI theory simple.","",""],
+["4. Random patterns and seeds","Why probability 0.5?","The signal strength is proportional to the pattern variance p(1−p), which is maximal at p=0.5 (0.25). The code uses p=0.5; we did not test other values.","Per-shot correlation SNR ∝ σ²; p=0.5 maximises σ² and balances lit/unlit pixels.","It maximises pattern variance, so the strongest signal per shot.",1],
+["4. Random patterns and seeds","What is the role of the random seed?","It makes the random patterns reproducible and lets us use different, non-overlapping patterns for training, validation and testing.","Train: 30,000,000+10,000k+i; val: 2040–2042; Stage-1 test 2026–2029; final test 3040–3042.","Reproducibility and train/test separation.",1],
+["4. Random patterns and seeds","Why are independent patterns important?","Correlated patterns mix information between neighbouring pixels (blur and bias). Independence keeps each pixel's estimate unbiased.","",""],
+["4. Random patterns and seeds","Why 32 sequences per training image?","Data augmentation: the same image appears with 32 different noise realisations, so the network learns to remove measurement noise rather than memorise it.","",""],
+["4. Random patterns and seeds","What are nested prefixes?","N=500 uses the first 500 patterns of the same 10,000-pattern sequence that N=1,000 extends. So comparisons across N differ only in N.","",""],
+["5. Bucket measurements","How is a bucket value computed?","Multiply the pattern and object pixel by pixel and sum: Bᵢ = Σₓ Pᵢ(x)O(x).","",""],
+["5. Bucket measurements","What is the reference Rᵢ?","The total number of lit pixels in pattern i, Rᵢ = ΣPᵢ(x). DGI uses it to remove the effect of pattern brightness.","",""],
+["5. Bucket measurements","Did you actually add realistic measurement noise?","Only partially. Stage 1 tested the U-Net with Poisson bucket noise at 5, 10 and 30% relative strength. E2–E4 used noise-free buckets. No read noise, dark current or background was modelled.","B′ = Poisson(s·B)/s, s = 2ΣO/(f²ΣO²); the reference arm stays noise-free.","Poisson noise for E1 only; E2–E4 are noise-free.",1],
+["5. Bucket measurements","How did noise affect results?","On all images the U-Net still passed against noisy DGI-10,000 at 1,000 shots at every noise level. Tissue at 30% noise never passed against noise-free DGI-10,000.","",""],
+["6. DGI","Why do we use DGI instead of simple GI?","DGI subtracts the part of the bucket explained by the pattern's total brightness, removing a large shared fluctuation. Its error depends on the object's contrast, not its total brightness, so it is much less noisy.","Predicted MSE: GI ≈ ΣO²/N, DGI ≈ Σ(O−Ō)²/N (project theory overlay); measured DGI ≈ +12 dB over GI at 10k shots on an onion image.","Removes pattern-intensity fluctuations, so much lower noise.",1],
+["6. DGI","Write the DGI formula.","DGI(x) = ⟨(Bᵢ − (⟨B⟩/⟨R⟩)Rᵢ)(Pᵢ(x) − ⟨P(x)⟩)⟩; estimate Ô = DGI/σ² + ⟨B⟩/⟨R⟩, clipped to [0,1].","",""],
+["6. DGI","Who proposed DGI?","Ferri et al., Physical Review Letters 104, 253603 (2010), cited in the code.","",""],
+["6. DGI","Why is DGI still insufficient at low N?","It is a linear statistical estimator with no prior knowledge; its variance falls only like 1/N. Even 10,000 shots give only ~19.7 dB PSNR on our test set.","",""],
+["6. DGI","Why give DGI to the network instead of raw bucket values?","DGI is already an image aligned with the target, so a convolutional network can treat reconstruction as image-to-image denoising. Raw buckets would require learning the inverse of the pattern operator.","",""],
+["7. Dataset and preprocessing","Which dataset did you use?","MedMNIST+ v3 BloodMNIST and PathMNIST at 64×64: 10,000 images (5,000 each), CC BY 4.0.","",""],
+["7. Dataset and preprocessing","How was the dataset split?","7,000 train / 1,000 val / 2,000 test, drawn from MedMNIST's official splits, stratified by class, seed 42.","",""],
+["7. Dataset and preprocessing","Why convert to linear luminance?","Detectors integrate physical intensity; sRGB values are gamma-encoded. Undoing gamma and taking luminance gives a physically meaningful transmission map in [0,1].","",""],
+["7. Dataset and preprocessing","Did you remove duplicates?","Yes. Exact pixel MD5, perceptual hashes over all flips and rotations, and thumbnail correlation were checked: 1 exact duplicate removed, 47 near-blank images excluded, 0 strong duplicates left.","",""],
+["7. Dataset and preprocessing","Why separate train, validation and test?","Train teaches, validation selects the checkpoint, and the test set gives an unbiased final estimate. Selecting on the test set would overstate performance.","",""],
+["7. Dataset and preprocessing","Was any image normalised per image?","No: objects keep their physical [0,1] scale.","",""],
+["7. Dataset and preprocessing","Any domain shift in the test set?","Yes, mildly: PathMNIST's test images come from a different clinical centre than its training images.","",""],
+["8. U-Net","Why use U-Net?","It is the standard architecture for image-to-image tasks: the encoder captures context, the decoder restores resolution, and skip connections preserve detail, so the output aligns pixel-for-pixel with the input.","",".", 1],
+["8. U-Net","What is the role of skip connections?","They copy high-resolution encoder features directly to the decoder, so fine details lost during pooling (edge positions) can be restored. Without them the output is blurrier.","Concatenation along channels at each level (e.g. 128+128 → 256 at 16×16).","Carry fine detail from encoder to decoder.",1],
+["8. U-Net","Describe your U-Net.","Three encoder levels (32, 64, 128 channels at 64, 32, 16 px), a 256-channel 8×8 bottleneck, a mirror decoder with transposed convolutions and concatenated skips, and a 1×1 linear output; 1,925,025 parameters.","",""],
+["8. U-Net","Why no sigmoid at the output?","The output is kept linear on the same [0,1] scale as the target; MSE drives it there. It is clipped only for metrics and images, which avoids saturated gradients.","",""],
+["8. U-Net","What does max-pooling do?","It halves resolution by keeping the largest value in each 2×2 block, enlarging the receptive field and reducing computation.","",""],
+["8. U-Net","What does the bottleneck represent?","The most compressed, global summary of the image (8×8×256), capturing overall layout such as where the cells are.","",""],
+["8. U-Net","Why one model per shot count?","The noise level of DGI differs strongly with N; a dedicated model per N is simplest and matches the frozen protocol. A single N-conditioned model is future work.","",""],
+["9. Loss functions","Why did you try different loss functions?","MSE produces over-smoothed images. SSIM and edge losses directly reward structure and sharp edges, so we tested whether they reduce blur.","",".", 1],
+["9. Loss functions","What happened in E2?","All variants lost ~0.1 dB PSNR; the SSIM term raised SSIM by up to 0.028; the edge term alone barely changed anything.","",""],
+["9. Loss functions","Why can optimising one metric reduce another?","PSNR is a monotone function of MSE, so the pure-MSE model already targets the best PSNR. Any extra term moves the optimum away from minimum MSE, trading PSNR for structure.","",""],
+["9. Loss functions","What is the SSIM loss exactly?","1 − SSIM computed with an 11×11 Gaussian window (σ = 1.5), C1 = 0.01², C2 = 0.03², weighted by 0.1.","",""],
+["9. Loss functions","What is the edge loss?","L1 difference between Sobel edge magnitudes (|Gx|+|Gy|) of prediction and target, weighted by 0.05.","",""],
+["9. Loss functions","Is there a physics loss?","A measurement-consistency loss ‖A(Ô) − B‖² is implemented (meas_loss) but was never enabled in any experiment.","",""],
+["10. Diffusion models","What is a diffusion model?","A generative model trained to remove noise step by step. Forward: add Gaussian noise over many steps; reverse: a network predicts and removes the noise, turning noise into an image.","",""],
+["10. Diffusion models","What did E3 learn exactly?","The residual r₀ = O − DGI, conditioned on DGI, via ε-prediction with an L1 loss; output Ô = DGI + r̂₀.","",""],
+["10. Diffusion models","What is DDIM?","Denoising Diffusion Implicit Models: a deterministic sampler (η=0) that uses a subset of timesteps (here 100 of 1,000), making sampling much faster than full DDPM.","",""],
+["10. Diffusion models","Why did diffusion underperform?","Our task is nearly deterministic: DGI is a noisy version of the same image, so direct regression is easier. Diffusion accumulates errors over 100 steps and generates plausible but not exact texture, which PSNR penalises.","Also: train/inference exposure mismatch; 1/√ᾱ_t amplification of ε errors; checkpoint chosen by noise loss, not image quality (untested factor).","Wrong tool: iterative generation adds error to a near-deterministic task.",1],
+["10. Diffusion models","How big was E3's deficit?","2.2–2.8 dB PSNR below E1 on validation (for example 19.88 vs 22.52 dB at N=1,000) and 2.2–2.8 dB on the final test.","",""],
+["10. Diffusion models","Why residual instead of the full image?","DGI already holds coarse structure; learning only the correction should be easier. The residual is near zero-mean (std 0.17–0.37).","",""],
+["10. Diffusion models","Did E3b's SSIM term help?","Marginally: +0.32 dB at N=500, otherwise ±0.2 dB; still ~2.2–2.9 dB below E1.","",""],
+["11. Transformers and attention","Why did you introduce transformers?","Convolutions see only local neighbourhoods; self-attention lets every region interact with every other region directly. And a single-pass decoder removes diffusion's 100-step cost.","",".", 1],
+["11. Transformers and attention","What is self-attention?","Each token compares itself with all other tokens (query vs key), turns the similarities into weights, and takes a weighted mix of their values. It lets the model relate distant parts of the image.","softmax(QKᵀ/√d_k)V with Q, K, V = linear projections of the same token sequence.","Every part of the image looks at every other part.",1],
+["11. Transformers and attention","What is the difference between self-attention and cross-attention?","Self-attention: queries, keys and values come from the same sequence. Cross-attention: queries come from one sequence and keys/values from another. E4 uses only self-attention (attn(x, x, x)).","",".", 1],
+["11. Transformers and attention","What are tokens in your model?","The 64 positions of the 8×8 bottleneck feature map, each a 256-dimensional vector, plus a learned positional embedding.","",""],
+["11. Transformers and attention","What are queries, keys and values?","Three learned projections of each token: query = what I'm looking for, key = what I offer for matching, value = the information I pass on.","",""],
+["11. Transformers and attention","What is multi-head attention?","Several attention operations in parallel (4 heads × 64 dims) with different projections, so each head can capture a different relationship; the outputs are concatenated and projected.","",""],
+["11. Transformers and attention","Why use positional embeddings?","Attention is permutation-invariant; positional embeddings tell the model where each token sits in the 8×8 grid.","",""],
+["11. Transformers and attention","Why apply the transformer only at the bottleneck?","Attention cost grows with the square of the token count: 64 tokens is cheap, while 4,096 pixel tokens would be very expensive.","",""],
+["12. E4 architecture","Explain E4 in 30 seconds.","The frozen E3 encoder extracts features at four scales; a 4-layer self-attention transformer processes the 8×8 bottleneck; a CNN decoder upsamples three times, each time concatenating encoder skips and the resized DGI, with squeeze-and-excitation; output in one pass.","",""],
+["12. E4 architecture","What does squeeze-and-excitation do?","It averages each channel to one number, passes these through a small MLP with a sigmoid, and rescales each channel by its weight. The block learns which feature channels matter.","",""],
+["12. E4 architecture","Why inject DGI at every decoder scale?","It gives the decoder direct access to the measured evidence at each resolution, so it does not rely only on the frozen features.","",""],
+["12. E4 architecture","What is the E3a/E4 input mismatch?","E3 was trained on [noisy residual, DGI] at random t; E4 feeds [DGI, DGI] at t=0. The first channel's distribution differs (mean ~0.49 vs ~0), and bottleneck feature similarity is only 0.38.","",".", 1],
+["12. E4 architecture","Do E4's gains come from pretrained diffusion features?","Not proven. Because of the input mismatch and the lack of a controlled ablation (random encoder, matched-capacity U-Net), we can't attribute the gain to the pretrained features.","Confounders: 4.46 M vs 1.93 M trainable params, AdamW + clipping, 100 vs 80 epochs, GN/SiLU, DGI at all scales, transformer.","We can't attribute the gain; no controlled ablation.",1],
+["12. E4 architecture","Why is E4 faster than E3?","E3 runs its network 100 times sequentially (DDIM steps); E4 runs once: 4.46 vs 275.26 ms per image, 61.7× faster.","",".", 1],
+["12. E4 architecture","Why is E4 slower than E1?","More computation per pass: ResBlock encoder with GroupNorm, 4 transformer layers and a heavier decoder (~7.5 M parameters in the forward path vs 1.9 M): 4.46 vs 1.05 ms.","",""],
+["12. E4 architecture","What is the difference between E4a and E4b?","Only the loss: E4a = MSE; E4b = MSE + 0.1·(1−SSIM). E4a gets higher PSNR, E4b higher SSIM.","",".", 1],
+["12. E4 architecture","How many parameters does E4 have?","4,460,097 trainable (transformer ≈ 3.18 M, decoder ≈ 1.29 M) plus the frozen E3 network of 2,999,393 (of which only the encoder part, ≈ 1.66 M, is used).","",""],
+["13. Training and evaluation","How does the training loop work?","Load a batch → forward pass → compute loss → backpropagate gradients → optimizer step; after each epoch, validate, save last.pt, save best.pt if validation loss improves, stop early if no improvement for the patience window.","",""],
+["13. Training and evaluation","How do you know the model is not overfitting?","Train and validation losses track closely; validation-to-test shifts are uniform across all methods, including untrained DGI; checkpoints were chosen on validation only; and each epoch uses fresh noise realisations.","Val→test PSNR +0.2–0.35 dB for every method (DGI included), so the test images are slightly easier, not leaked.","Train/val curves track, and the test result matches validation.",1],
+["13. Training and evaluation","How was the test set kept clean?","GIDataset refuses split='test'; the final evaluation asserts zero ID overlap; test seeds 3040–3042 differ from train and val; checkpoints were hashed before the run.","",""],
+["13. Training and evaluation","What is the pass rule?","U-Net-N passes if the paired 95% bootstrap lower bound vs DGI-10,000 is ≥ −0.02 for SSIM and ≥ −0.01 for Pearson r. It was fixed before training.","",""],
+["13. Training and evaluation","What is a paired bootstrap?","Resample test images with replacement many times, computing the mean of (model A − model B) on the same images each time; the 2.5–97.5 percentiles give the CI of the difference.","Image-level clustering keeps an image's 3 seeds together; 2,000 resamples, seed 0.",""],
+["13. Training and evaluation","Why paired rather than separate confidence intervals?","Image difficulty varies a lot; pairing cancels it, so small but consistent differences can be detected. Overlapping marginal CIs say nothing about a paired difference.","",""],
+["13. Training and evaluation","How many training runs per model?","One (seed 0). So the CIs reflect test-sample variability, not training-seed variability.","",""],
+["13. Training and evaluation","What optimizer and learning rate?","E1/E2: Adam 1e-4. E3/E4: AdamW 1e-4 with gradient clipping 1.0. Batch 16 everywhere.","",""],
+["14. PSNR, SSIM and MSE","What is the difference between PSNR and SSIM?","PSNR measures average pixel error (from MSE) in decibels; SSIM measures whether local brightness, contrast and structure match. A blurry image can have good PSNR but lower SSIM.","",".", 1],
+["14. PSNR, SSIM and MSE","Define PSNR.","PSNR = 10·log₁₀(MAX²/MSE) dB with MAX = 1 here. +10 dB = 10× lower MSE; +3 dB ≈ half.","",""],
+["14. PSNR, SSIM and MSE","Define SSIM.","SSIM = [(2μₓμᵧ+C₁)(2σₓᵧ+C₂)]/[(μₓ²+μᵧ²+C₁)(σₓ²+σᵧ²+C₂)], averaged over local windows; 1 = identical.","",""],
+["14. PSNR, SSIM and MSE","What is edge-r?","Pearson correlation between Sobel edge maps of the output and the truth: do edges sit in the right places?","",""],
+["14. PSNR, SSIM and MSE","Is +0.1 dB meaningful?","It equals about 2.3% lower MSE. Statistically detectable with 6,000 pairs, but not visible by eye.","",""],
+["15. Experimental results","Why is E1 still better in PSNR?","On the final test it is not: E4a is higher than E1 at every N by 0.05–0.15 dB. E1 does beat E2a, E3a, and E4b at N=5,000 in PSNR, because those optimise extra terms or use iterative sampling.","",".", 1],
+["15. Experimental results","What are the final test PSNR values?","N=500/1k/2k/5k → DGI 9.99/11.66/13.76/17.03; E1 21.21/22.80/24.45/26.65; E4a 21.35/22.85/24.60/26.78; E4b 21.31/22.79/24.50/26.59; E2a 21.13/22.71/24.41/26.56; E3a 18.49/20.05/22.13/24.45.","",""],
+["15. Experimental results","Which model is best overall?","It depends on the metric: E4a for PSNR, E4b for SSIM. E1 is the best value for speed and simplicity.","",""],
+["15. Experimental results","Is E4b better than E1 in PSNR?","Mixed: better at 500 and 2,000, tied at 1,000 (CI includes 0), significantly worse at 5,000 (−0.06 dB).","",""],
+["15. Experimental results","What is statistical vs practical significance?","Statistical: the difference is reliably non-zero. Practical: whether it is big enough to matter. E4a vs E1 is statistically significant but practically small.","",".", 1],
+["15. Experimental results","How much better than DGI are the networks?","About 11 dB PSNR at the same N (E1 22.80 vs DGI 11.66 at 1,000) and about 0.47 SSIM.","",""],
+["15. Experimental results","Why does blood pass at 500 shots but tissue needs 5,000?","Blood images are simple, smooth and round; tissue has dense fine texture that the network smooths away while DGI-10,000 keeps part of it.","",""],
+["15. Experimental results","How was the 61.7× speedup measured?","CUDA, batch 1, N=1,000 checkpoints, 5 warm-up + 20 timed runs with synchronisation: 275.26 / 4.46 ms. GPU model not recorded; synthetic random input.","",""],
+["16. Code implementation","How are patterns generated in code?","rng = np.random.default_rng(seed); (rng.random((n,64,64)) &lt; 0.5).astype(uint8).","",""],
+["16. Code implementation","What is StreamingDGI?","A class that accumulates the running sums needed for DGI over pattern batches, reading out DGI at chosen shot counts without storing any patterns.","",""],
+["16. Code implementation","How do you protect frozen results?","MD5 manifests are checked before every Stage-2 training run; Stage-2 code only reads the frozen pool; final checkpoints were SHA-256 hashed.","",""],
+["16. Code implementation","Which file defines E4?","02_DiffTransFuse/src/transformer_fusion.py (TransFusionNet, TransformerBlock, FusionBlock, ChannelAttention).","",""],
+["16. Code implementation","How do you run E4 training?","cd 02_DiffTransFuse; python train_e4.py --config configs/e4a_mse.yaml --shot-count 1000 (needs the matching E3a checkpoint).","",""],
+["16. Code implementation","Are there unit tests?","Yes: 57 tests (20 diffusion, 17 diffusion U-Net, 20 transformer fusion) in 02_DiffTransFuse/tests.","",""],
+["16. Code implementation","How do you keep the frozen encoder frozen?","requires_grad = False on its parameters, a forward pass under torch.no_grad(), and a train() override that keeps it in eval mode; only trainable parameters go to AdamW.","",""],
+["17. Limitations","What are the main limitations of your work?","Simulation only; ideal binary patterns; E2–E4 noise-free; 64×64; one dataset family; over-smoothing; the E4 gain is small and its cause is not isolated (input mismatch, no ablation); one training run per model.","",".", 1],
+["17. Limitations","Can this model work on other microscopy datasets?","Not tested. It might transfer to similar transmission microscopy, but likely needs fine-tuning; tissue results already show sensitivity to image type.","",".", 1],
+["17. Limitations","Can this work with real optical ghost imaging hardware?","Not demonstrated. Real systems add detector noise, pattern imperfections and optical blur. The models would need training on a realistic forward model or real calibration data, then experimental validation.","",".", 1],
+["17. Limitations","Could the network hallucinate structures?","Possibly; learned priors can produce plausible but wrong detail (E3 shows this clearly). That is a reason not to use it clinically without validation.","",""],
+["17. Limitations","Is E1 under-trained?","Possibly slightly: three of four E1 models had their best epoch at 79–80 of 80, while E4 had a 100-epoch budget.","",""],
+["18. Future work","What would you do next?","Add realistic noise, try physics-informed (measurement-consistency) training, run controlled E4 ablations, train one model for all N, test other datasets and higher resolution, and validate on a real DMD + photodiode setup.","",".", 1],
+["18. Future work","How would you make the model physics-informed?","Penalise mismatch between simulated buckets of the prediction and the measured buckets (‖PÔ − B‖²), or use unrolled networks that alternate learned denoising with measurement-consistency steps.","",""],
+["18. Future work","Which ablation would settle the E4 question?","Same E4 with (a) a randomly initialised frozen encoder, (b) a trainable encoder, (c) no transformer, and (d) a U-Net with matched parameters and the same training recipe.","",""],
+["18. Future work","Would learned or structured patterns help?","Possibly: Hadamard or learned patterns can be more efficient than random ones at low N. That is not tested here.","",""]
+];
+(function(){
+  var host=el("viva"); if(!host) return;
+  var topics=[]; Q.forEach(function(q){ if(topics.indexOf(q[0])<0) topics.push(q[0]); });
+  var html="", n=0, top=[];
+  topics.forEach(function(t){
+    html+='<h4 class="qtopic">'+t+'</h4>';
+    Q.filter(function(q){return q[0]===t;}).forEach(function(q){
+      n++; var id="q"+n; if(q[5]) top.push([id,q[1]]);
+      var simple=q[2], tech=q[3], short=(q[4]&&q[4]!==".")?q[4]:"";
+      html+='<details class="qa" id="'+id+'"><summary>Q'+n+'. '+q[1]+'</summary><div class="body"><p>'+(tech||short?'<b>Simple answer:</b> ':'')+simple+'</p>'+(tech?'<p><b>More technical:</b> '+tech+'</p>':'')+(short?'<p class="short">Say in viva: “'+short+'”</p>':'')+'</div></details>';
+    });
+  });
+  host.innerHTML=html; el("qaCount").textContent=n+" questions";
+  var t25=el("top25"); if(t25) t25.innerHTML=top.slice(0,25).map(function(x){return '<li><a href="#'+x[0]+'" data-open="'+x[0]+'">'+x[1]+'</a></li>';}).join("");
+  document.addEventListener("click",function(e){var a=e.target.closest("[data-open]"); if(a){var d=el(a.getAttribute("data-open")); if(d){d.open=true; openAncestors(d);}}});
+  el("openQA").onclick=function(){host.querySelectorAll("details").forEach(function(d){d.open=true;});};
+  el("closeQA").onclick=function(){host.querySelectorAll("details").forEach(function(d){d.open=false;});};
+})();
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll(".copywrap").forEach(function(w){
+  if(!w.querySelector(".copybtn")){var b=document.createElement("button"); b.className="copybtn"; b.textContent="Copy"; b.setAttribute("data-copy",""); w.insertBefore(b,w.firstChild);}
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy]"); if(!b) return;
+  var w=b.parentElement, src=w.querySelector(".script")||w.querySelector("pre"); var txt=src?src.innerText:"";
+  var done=function(){b.textContent="Copied"; setTimeout(function(){b.textContent="Copy";},1200);};
+  try{ navigator.clipboard.writeText(txt).then(done,function(){fallback();}); }catch(err){fallback();}
+  function fallback(){var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e2){} ta.remove(); done();}
+});
+
+/* ---------- helpers ---------- */
+function openAncestors(node){ var p=node; while(p){ if(p.tagName==="DETAILS") p.open=true; p=p.parentElement; } }
+el("expandAll").onclick=function(){ var all=document.querySelectorAll("main details"); var anyClosed=[].some.call(all,function(d){return !d.open;}); all.forEach(function(d){d.open=anyClosed;}); this.textContent=anyClosed?"Collapse all":"Expand all"; };
+window.addEventListener("beforeprint",function(){document.querySelectorAll("main details").forEach(function(d){d.setAttribute("data-was",d.open?"1":"0"); d.open=true;});});
+window.addEventListener("afterprint",function(){document.querySelectorAll("main details").forEach(function(d){d.open=d.getAttribute("data-was")==="1";});});
+/* theme */
+(function(){
+  var root=document.documentElement, key="mtpguide-theme";
+  try{ var saved=localStorage.getItem(key); if(saved) root.setAttribute("data-theme",saved); }catch(e){}
+  el("themeBtn").onclick=function(){
+    var cur=root.getAttribute("data-theme"); var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next=dark?"light":"dark"; root.setAttribute("data-theme",next); try{localStorage.setItem(key,next);}catch(e){} drawCharts();
+  };
+})();
+/* TOC highlight */
+(function(){
+  var links=[].slice.call(document.querySelectorAll("nav.toc > ol > li > a"));
+  if(!("IntersectionObserver" in window)) return;
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id);}); } });},{rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll("section.main-sec").forEach(function(s){obs.observe(s);});
+})();
+/* search */
+(function(){
+  var input=el("search"), info=el("searchInfo"), hits=[], cur=-1, timer=null, main=el("content");
+  function clear(){ main.querySelectorAll("mark.hit").forEach(function(m){ var t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m); }); main.normalize(); hits=[]; cur=-1; }
+  function run(){
+    clear(); var q=input.value.trim(); if(q.length<2){info.textContent=""; return;}
+    var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+    var walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT; var p=n.parentElement; if(!p||p.closest("script,style,svg")) return NodeFilter.FILTER_REJECT; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){ re.lastIndex=0; var s=n.nodeValue, frag=document.createDocumentFragment(), last=0, m;
+      while((m=re.exec(s))){ frag.appendChild(document.createTextNode(s.slice(last,m.index))); var mk=document.createElement("mark"); mk.className="hit"; mk.textContent=m[0]; frag.appendChild(mk); hits.push(mk); last=m.index+m[0].length; if(m[0].length===0) re.lastIndex++; }
+      frag.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(frag,n); });
+    hits.forEach(function(h){openAncestors(h);});
+    info.textContent=hits.length?(hits.length+" matches · Enter = next"):"no matches";
+    if(hits.length){cur=0; hits[0].scrollIntoView({block:"center"});}
+  }
+  input.addEventListener("input",function(){clearTimeout(timer); timer=setTimeout(run,250);});
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter"&&hits.length){ cur=(cur+1)%hits.length; openAncestors(hits[cur]); hits[cur].scrollIntoView({block:"center"}); info.textContent=(cur+1)+" / "+hits.length; } });
+})();
+})();
+</script>
+</body>
+</html>
